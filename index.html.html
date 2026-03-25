@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora · Trilha da Nova Era da Empresária</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:     #0E0B0A;
+  --surf:   #161210;
+  --card:   #1C1714;
+  --card2:  #221E1A;
+  --border: rgba(255,255,255,0.07);
+  --bwarm:  rgba(212,175,100,0.22);
+  --gold:   #D4AF64;
+  --gold-l: #F0D090;
+  --gold-a: rgba(212,175,100,0.14);
+  --rose:   #C97B6E;
+  --rose-a: rgba(201,123,110,0.14);
+  --sage:   #7A9E8A;
+  --sage-a: rgba(122,158,138,0.14);
+  --text:   #F5F0E8;
+  --mid:    rgba(245,240,232,0.62);
+  --soft:   rgba(245,240,232,0.32);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* noise */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(212,175,100,0.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+
+.screen{display:none;position:relative;z-index:1;min-height:100vh;flex-direction:column;align-items:center;justify-content:center}
+.screen.on{display:flex}
+
+/* ── PROGRESS ── */
+.prog{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,11,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 28px;display:none;align-items:center;gap:14px}
+.prog.on{display:flex}
+.prog-logo{font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;color:var(--gold);letter-spacing:2px;white-space:nowrap;opacity:0.7}
+.prog-bar{flex:1;height:2px;background:rgba(255,255,255,0.07);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:10px;transition:width 0.5s cubic-bezier(.4,0,.2,1);width:0%}
+.prog-n{font-size:11px;color:var(--gold);font-weight:600;white-space:nowrap}
+
+/* ── CAPA ── */
+#sCapa{background:var(--bg);text-align:center;padding:60px 24px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bwarm);color:var(--gold);font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border-radius:30px;margin-bottom:36px;background:var(--gold-a)}
+.capa-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:600;line-height:1.1;max-width:620px;margin:0 auto 16px}
+.capa-h em{font-style:italic;color:var(--gold-l)}
+.capa-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.3rem);font-weight:300;color:var(--mid);line-height:1.9;max-width:460px;margin:0 auto 44px}
+.capa-sub em{color:var(--gold-l);font-style:italic}
+.capa-logo{margin-bottom:40px}
+.capa-logo-n{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:7px;text-transform:uppercase;color:var(--gold)}
+.capa-logo-t{font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;color:var(--soft);margin-top:4px}
+.btn-p{background:linear-gradient(90deg,#C9A84C,#9B4A3A);color:#1C1208;border:none;padding:14px 36px;border-radius:30px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 12px rgba(201,168,76,0.2),0 1px 3px rgba(0,0,0,0.3)}
+.terra-bar{width:calc(100% - 48px);margin:0 24px;border:1px solid rgba(212,175,100,0.35);border-radius:10px;padding:12px;text-align:center;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--rose);position:absolute;bottom:24px;left:0}
+
+/* ── INTRO ── */
+#sIntro{background:var(--bg);padding:80px 24px;justify-content:flex-start;padding-top:80px}
+.intro-w{max-width:520px;width:100%}
+.sec-tag{font-family:'Pinyon Script',cursive;font-size:2.2rem;color:var(--gold);margin-bottom:24px;display:block;text-align:center}
+.intro-txt{font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:300;color:var(--mid);line-height:1.95;margin-bottom:32px;text-align:center}
+.intro-txt em{color:var(--gold-l);font-style:italic}
+.intro-div{height:1px;background:var(--border);margin:28px 0}
+.campo-label{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);opacity:0.6;margin-bottom:10px;display:block}
+.campo-input{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:15px 18px;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text);outline:none;transition:border-color 0.2s;resize:none;min-height:70px;line-height:1.6;margin-bottom:16px}
+.campo-input::placeholder{color:var(--soft);font-style:italic}
+.campo-input:focus{border-color:var(--bwarm)}
+.btn-s{width:100%;background:linear-gradient(90deg,#C9A84C,#9B4A3A);color:#1C1208;border:none;padding:16px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:4px}
+
+/* ── NOME ── */
+#sNome{background:var(--bg);padding:60px 24px}
+.nome-w{max-width:420px;width:100%;text-align:center}
+.nome-h{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:600;margin-bottom:10px;line-height:1.2}
+.nome-p{color:var(--mid);font-size:15px;margin-bottom:36px;line-height:1.6}
+.nome-in{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:20px 24px;font-family:'Outfit',sans-serif;font-size:18px;color:var(--text);text-align:center;outline:none;transition:border-color 0.2s;margin-bottom:28px}
+.nome-in::placeholder{color:var(--soft)}
+.nome-in:focus{border-color:var(--gold)}
+
+/* ── QUIZ ── */
+#sQuiz{background:var(--bg);padding:100px 24px 80px;justify-content:flex-start;align-items:center}
+.qw{max-width:660px;width:100%}
+.bloco-h{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.bloco-t{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text)}
+.bloco-s{font-size:11px;color:var(--soft);margin-top:2px}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;transition:border-color 0.2s}
+.qcard.ans{border-color:rgba(212,175,100,0.2)}
+.qn{font-family:'Pinyon Script',cursive;font-size:1.5rem;color:var(--gold);margin-bottom:8px}
+.qt{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--text);line-height:1.55;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border:1.5px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.2s;background:transparent}
+.opt:hover{border-color:rgba(212,175,100,0.35);background:var(--gold-a)}
+.opt.sel{border-color:var(--gold);background:var(--gold-a)}
+.orad{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.18);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.opt.sel .orad{border-color:var(--gold);background:var(--gold)}
+.odot{width:6px;height:6px;border-radius:50%;background:#0E0B0A;opacity:0;transition:opacity 0.2s}
+.opt.sel .odot{opacity:1}
+.otxt{font-size:14px;color:var(--mid);line-height:1.5}
+.opt.sel .otxt{color:var(--text)}
+.qnav{display:flex;justify-content:flex-end;margin-top:24px}
+.btn-q{background:transparent;border:1.5px solid var(--bwarm);color:var(--gold);padding:14px 36px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;max-width:240px;width:100%}
+.btn-q:hover{background:var(--gold-a)}
+.btn-q:disabled{opacity:0.3;cursor:not-allowed}
+
+/* ── RESULTADO ── */
+#sRes{background:var(--bg);padding:60px 24px 100px;justify-content:flex-start;align-items:center}
+.resw{max-width:680px;width:100%}
+
+/* Espelho */
+.espelho{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;background:var(--bg)}
+.esp-w{max-width:500px}
+.esp-linha{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3.5vw,2rem);font-weight:300;color:var(--mid);line-height:1.8;margin-bottom:8px;opacity:0;transform:translateY(12px);transition:all 0.6s ease}
+.esp-linha.vis{opacity:1;transform:translateY(0)}
+.esp-linha em{color:var(--gold-l);font-style:italic}
+.esp-linha.destaque{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--text)}
+.esp-pausa{height:28px}
+.btn-ghost{background:transparent;border:1px solid var(--bwarm);color:var(--gold);padding:11px 28px;border-radius:30px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px;margin-top:28px}
+.btn-ghost:hover{background:var(--gold-a)}
+
+/* Mandala */
+.mandala-sec{background:var(--bg);padding:60px 24px;text-align:center;min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mandala-svg{width:min(320px,88vw);height:min(320px,88vw);margin:0 auto 36px}
+
+/* Nomeação */
+.nom-sec{background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 24px;text-align:center}
+.nom-w{max-width:500px;margin:0 auto}
+.nom-txt{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.8vw,1.5rem);font-weight:300;color:var(--mid);line-height:2;margin-bottom:12px}
+.nom-txt em{color:var(--gold-l);font-style:italic}
+.nom-txt strong{color:var(--text);font-weight:400}
+.nom-div{display:flex;align-items:center;gap:10px;justify-content:center;margin:24px 0}
+.nom-l{width:40px;height:1px;background:var(--gold);opacity:0.18}
+.nom-d{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0.35}
+
+/* Cards diagnóstico */
+.res-header{text-align:center;margin-bottom:44px}
+.res-tag{display:inline-flex;align-items:center;gap:8px;background:var(--gold-a);border:1px solid var(--bwarm);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:30px;margin-bottom:20px}
+.res-greet{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3.5vw,2rem);font-weight:400;color:var(--mid);margin-bottom:8px}
+.res-greet strong{color:var(--gold-l);font-weight:600}
+.res-nome{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:700;line-height:1.1;margin-bottom:16px;color:var(--gold-l)}
+.res-intro{font-size:15px;color:var(--mid);line-height:1.8;max-width:540px;margin:0 auto}
+
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 30px;margin-bottom:14px}
+.dcard.warm{border-color:var(--bwarm);background:var(--card)}
+.dcard.sage{background:rgba(122,158,138,0.06);border-color:rgba(122,158,138,0.22)}
+.dcard.rose{background:rgba(201,123,110,0.06);border-color:rgba(201,123,110,0.22)}
+.dcard.gold{background:var(--gold-a);border-color:var(--bwarm)}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.dico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.dico.g{background:var(--gold-a)}
+.dico.s{background:rgba(122,158,138,0.18)}
+.dico.r{background:rgba(201,123,110,0.18)}
+.dtit{font-family:'Pinyon Script',cursive;font-size:1.8rem;color:var(--text);font-weight:400}
+.dsub{font-size:11px;color:var(--soft);margin-top:2px}
+.dp{font-size:14px;color:var(--mid);line-height:1.8;margin-bottom:10px}
+.dp strong{color:var(--text);font-weight:500}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chip{padding:6px 14px;border-radius:30px;font-size:12px;font-weight:500}
+.chip.r{background:var(--rose-a);border:1px solid rgba(201,123,110,0.28);color:#E8A090}
+.chip.s{background:var(--sage-a);border:1px solid rgba(122,158,138,0.28);color:#9FC4B0}
+.chip.g{background:var(--gold-a);border:1px solid var(--bwarm);color:var(--gold-l)}
+
+/* trad */
+.trad{background:rgba(255,255,255,0.03);border-left:2px solid var(--gold);border-radius:0 10px 10px 0;padding:16px 18px;margin-top:14px}
+.trad p{font-size:13px;color:var(--mid);line-height:1.7;margin-bottom:8px}
+.trad p:last-child{margin-bottom:0}
+
+/* crença */
+.crenca{background:var(--gold-a);border:1px solid var(--bwarm);border-radius:12px;padding:18px 20px;margin:12px 0}
+.crenca-tag{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:0.65;margin-bottom:7px}
+.crenca-txt{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--gold-l)}
+
+/* decisão */
+.dec{background:linear-gradient(135deg,rgba(212,175,100,0.08),rgba(201,123,110,0.08));border:1px solid var(--bwarm);border-radius:12px;padding:20px 22px;margin:12px 0}
+.dec-tag{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:0.55;margin-bottom:7px}
+.dec-txt{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--text);line-height:1.5;font-style:italic}
+
+/* sep */
+.sep{display:flex;align-items:center;gap:14px;margin:28px 0}
+.sep-l{flex:1;height:1px;background:var(--border)}
+.sep-d{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* cta rota */
+.rota-cta{background:linear-gradient(135deg,rgba(212,175,100,0.07),rgba(201,123,110,0.07));border:1px solid var(--bwarm);border-radius:20px;padding:40px 32px;text-align:center;margin-top:8px}
+.rota-cta-tag{font-family:'Pinyon Script',cursive;font-size:2rem;color:var(--gold);margin-bottom:10px;font-weight:400}
+.rota-cta-h{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:10px}
+.rota-cta-p{font-size:14px;color:var(--mid);line-height:1.7;margin-bottom:26px}
+.btn-sec{background:transparent;border:1.5px solid var(--bwarm);color:var(--gold);padding:10px 22px;border-radius:30px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-sec:hover{background:var(--gold-a)}
+
+/* ── ROTA ── */
+#sRota{background:var(--bg);padding:60px 24px 100px;justify-content:flex-start;align-items:center}
+.rotaw{max-width:680px;width:100%}
+.rota-hero{background:linear-gradient(135deg,rgba(212,175,100,0.07),rgba(201,123,110,0.05));border:1px solid var(--bwarm);border-radius:20px;padding:44px 38px;margin-bottom:20px;text-align:center}
+.rota-hero-tag{font-family:'Pinyon Script',cursive;font-size:2rem;color:var(--gold);margin-bottom:12px;font-weight:400}
+.rota-hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:600;color:var(--text);line-height:1.3;margin-bottom:8px}
+.rota-hero-h em{font-style:italic;color:var(--gold-l)}
+.rota-hero-s{font-size:12px;color:var(--soft);letter-spacing:1px}
+
+.fase{border-radius:16px;padding:26px 28px;margin-bottom:12px}
+.fase.f1{background:var(--card);border:1px solid var(--border)}
+.fase.f2{background:var(--rose-a);border:1px solid rgba(201,123,110,0.2)}
+.fase.f3{background:var(--sage-a);border:1px solid rgba(122,158,138,0.2)}
+.fase-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.fbadge{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.f1 .fbadge{background:var(--gold-a);color:var(--gold);border:1px solid var(--bwarm)}
+.f2 .fbadge{background:var(--rose-a);color:var(--rose);border:1px solid rgba(201,123,110,0.3)}
+.f3 .fbadge{background:var(--sage-a);color:var(--sage);border:1px solid rgba(122,158,138,0.3)}
+.fase-tit{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text)}
+.acao{display:flex;gap:12px;padding:12px 14px;background:rgba(255,255,255,0.03);border-radius:10px;margin-bottom:7px;border:1px solid var(--border)}
+.acao-n{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);opacity:0.45;flex-shrink:0;line-height:1;width:20px}
+.acao-body{font-size:13px;color:var(--mid);line-height:1.6}
+.acao-body strong{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.regra{margin-top:12px;padding:12px 16px;background:var(--gold-a);border:1px solid var(--bwarm);border-radius:8px;font-size:12px;color:var(--mid);font-style:italic;line-height:1.5}
+.ata-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin:14px 0 7px;display:block}
+.ata{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px;font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);resize:vertical;min-height:70px;outline:none;transition:border-color 0.2s;line-height:1.6}
+.ata::placeholder{color:var(--soft);font-style:italic}
+.ata:focus{border-color:var(--bwarm)}
+
+/* ── RELATÓRIO ── */
+#sRel{background:var(--bg);padding:60px 24px 100px;justify-content:flex-start;align-items:center}
+.relw{max-width:680px;width:100%}
+.rel-capa{background:linear-gradient(135deg,var(--surf),var(--card));border:1px solid var(--bwarm);border-radius:20px;padding:48px 40px;margin-bottom:0;text-align:center}
+.rel-data{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--soft);margin-bottom:20px}
+.rel-nome{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:600;color:var(--gold-l);margin-bottom:6px}
+.rel-titulo{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--soft);margin-bottom:20px}
+.rel-logo{font-family:'Cormorant Garamond',serif;font-size:16px;letter-spacing:6px;text-transform:uppercase;color:var(--gold)}
+.rel-barra{background:var(--rose);padding:9px;border-radius:0 0 20px 20px;margin-bottom:20px;text-align:center;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.75)}
+
+.rodape{text-align:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
+.rod-b{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;letter-spacing:4px;color:var(--gold);opacity:0.3;margin-bottom:3px;text-transform:uppercase}
+.rod-s{font-size:11px;color:var(--soft);opacity:0.4}
+.btn-back{background:transparent;border:1px solid var(--border);color:var(--soft);padding:10px 22px;border-radius:30px;font-family:'Outfit',sans-serif;font-size:12px;cursor:pointer;transition:all 0.2s}
+.btn-back:hover{border-color:var(--bwarm);color:var(--gold)}
+.btn-print{background:var(--gold);color:#0E0B0A;border:none;padding:14px 36px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-print:hover{background:var(--gold-l)}
+
+@keyframes capaGlow{0%,100%{text-shadow:0 0 20px rgba(212,175,100,0.15)}50%{text-shadow:0 0 32px rgba(212,175,100,0.32),0 0 64px rgba(212,175,100,0.1)}}
+@keyframes capaBlink{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes capascan{0%{top:5%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:95%;opacity:0}}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sout{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-20px)}}
+.anim{animation:fup 0.4s ease both}
+
+@media print{
+  .prog,.btn-ghost,.btn-back,.btn-print,.btn-sec,
+  #sCapa,#sIntro,#sNome,#sQuiz,#sRes,#sRota,#sAviso,#sBloqueio{display:none!important}
+  #sRel{display:flex!important;padding-top:0}
+  body{background:#F4F0E8}
+  #relW > div {padding-top:0!important}
+  #relW > div > div > div {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){
+    if(typeof emailjs!=='undefined'){
+      emailjs.init('SUA_PUBLIC_KEY');
+    }
+  })();
+</script>
+</head>
+<body>
+<div class="glow"></div>
+
+<div class="prog" id="prog">
+  <span class="prog-logo">Aurora</span>
+  <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+  <span class="prog-n" id="pn">0 / 10</span>
+
+</div>
+
+<!-- CAPA -->
+<div class="screen on" id="sCapa" style="padding:0;position:relative;overflow:hidden;justify-content:flex-end;align-items:center;background:#0a0e0c">
+  <img src="data:image/png;base64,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"
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center">
+  <div style="position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,rgba(10,14,12,0.95) 0%,transparent 100%);pointer-events:none"></div>
+  <!-- Nome do produto -->
+  <div style="position:absolute;top:0;left:0;right:0;padding:32px 24px;text-align:center;z-index:3">
+    <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(212,175,100,0.6)">Aurora · Trilha da Nova Era da Empresária</div>
+  </div>
+  <div style="position:relative;z-index:2;width:100%;padding:0 32px 52px;display:flex;justify-content:center">
+    <button onclick="go('sIntro')" style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#0a0e0c;background:linear-gradient(90deg,#C9A84C,#9B4A3A);border:none;padding:16px 48px;border-radius:30px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.4)">
+      Acessar minha trilha
+    </button>
+  </div>
+</div>
+
+<!-- INTRO --><!-- INTRO -->
+<div class="screen" id="sIntro" style="background:#0E0B0A;padding:60px 24px;justify-content:flex-start">
+  <div class="intro-w" style="max-width:520px;width:100%">
+
+    <!-- Título script -->
+    <div style="font-family:'Pinyon Script',cursive;font-size:clamp(2.8rem,8vw,4rem);color:#FAEAB1;text-align:center;margin-bottom:8px;line-height:1.1">
+      Seja muito bem-vinda!
+    </div>
+
+    <!-- Subtítulo -->
+    <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(250,234,177,0.35);text-align:center;margin-bottom:40px">
+      Aurora · A Trilha da Nova Era da Empresária
+    </div>
+
+    <!-- Card texto principal -->
+    <div style="background:#1C1714;border-radius:20px;padding:32px 28px;margin-bottom:20px">
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.95;margin:0 0 16px">
+        Me chamo <span style="color:#FAEAB1;font-style:italic">Aya</span>, que honra ter você aqui.
+      </p>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.95;margin:0 0 16px">
+        Antes de iniciarmos quero que entenda que essa jornada vai ser um mergulho na sua história. Aqui eu realmente olho pro seu momento e pra sua transformação.
+      </p>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.95;margin:0 0 16px">
+        <span style="color:#FAEAB1;font-style:italic;display:block;text-align:center;margin-bottom:12px">Como surgiu a Trilha Aurora?</span> Tudo que foi criado aqui não é achismo ou perguntas genéricas. Nos últimos 2 anos atuei nos bastidores do digital com grandes players como especialista em análise estratégica, fiz mais de 2.500 análises de negócios e ajudei a vender mais de R$6 milhões em mentorias de alto valor.
+      </p>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.95;margin:0 0 16px">
+        Nesse tempo vi de perto o que realmente trava uma mulher que sonha em viver como empresária. Não é falta de estratégia. Não é falta de capacidade.
+      </p>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.95;margin:0 0 16px">
+        É um <span style="color:#FAEAB1;font-style:italic">padrão emocional silencioso</span> que opera antes de qualquer decisão e que nenhum curso ou mentoria havia nomeado antes.
+      </p>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.95;margin:0 0 20px">
+        A Aurora foi criada com esse conhecimento, porque eu também estive lá, no mesmo lugar que essas mulheres, com grande potencial mas travada de viver o meu propósito.
+      </p>
+
+      <!-- Destaque Aurora -->
+      <div style="border:1px solid rgba(250,234,177,0.25);border-radius:14px;padding:20px 22px;background:rgba(250,234,177,0.04)">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:#FAEAB1;line-height:1.8;margin:0;text-align:center">
+          Aurora significa renovação.<br>
+          O despertar da consciência.<br>
+          O início de um novo ciclo.
+        </p>
+      </div>
+    </div>
+
+    <button class="btn-s" onclick="go('sNome')" style="width:100%;margin-top:24px">Começar minha trilha →</button>
+  </div>
+</div>
+
+<!-- NOME -->
+<div class="screen" id="sNome" style="background:#0E0B0A;padding:60px 24px;justify-content:flex-start">
+  <div class="nome-w" style="max-width:520px;width:100%">
+
+    <div style="font-family:'Pinyon Script',cursive;font-size:clamp(2.2rem,7vw,3rem);color:#FAEAB1;text-align:center;margin-bottom:32px;line-height:1.1">
+      Como posso te chamar?
+    </div>
+
+    <input class="nome-in" type="text" id="nameIn" placeholder="Seu primeiro nome..."
+      maxlength="40" oninput="chkN()" onkeydown="if(event.key==='Enter')document.getElementById('wppIn').focus()"
+      style="margin-bottom:16px">
+
+    <input class="nome-in" type="tel" id="wppIn" placeholder="Seu WhatsApp com DDD..."
+      maxlength="20" oninput="chkN()" onkeydown="if(event.key==='Enter')goQuiz()"
+      style="margin-bottom:24px">
+
+    <!-- Card atenção -->
+    <div style="background:#1C1714;border-radius:20px;padding:28px;margin-bottom:24px;border-left:3px solid rgba(250,234,177,0.5)">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FAEAB1;margin-bottom:14px">⚠ Atenção</div>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.75);line-height:1.9;margin:0">
+        Responda com honestidade, com calma. O que aparecer aqui é o ponto de partida da sua saída do modo esforço.
+        <br><br>
+        <span style="color:#FAEAB1;font-style:italic">A trilha é feita uma única vez</span> para garantir exatidão no resultado. No final você poderá baixar o PDF com todo o seu resultado.
+      </p>
+    </div>
+
+    <button class="btn-p" id="btnN" onclick="goQuiz()" style="opacity:0.35;pointer-events:none;width:100%;margin-top:8px">Continuar →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="sQuiz"><div class="qw" id="qW"></div></div>
+
+<!-- RESULTADO -->
+<div class="screen" id="sRes"><div class="resw" id="resW"></div></div>
+
+<!-- ROTA -->
+<div class="screen" id="sRota"><div class="rotaw" id="rotaW"></div></div>
+
+<!-- AVISO ANTES DO MAPA -->
+<div class="screen" id="sAviso" style="background:#F4F0E8;align-items:center;justify-content:center;padding:48px 24px">
+  <div style="max-width:480px;width:100%;text-align:center">
+    <div style="font-family:'Pinyon Script',cursive;font-size:2.8rem;color:#C9A84C;margin-bottom:24px">Sua análise está pronta</div>
+    <div style="background:#FFFFFF;border:1px solid #E8E0D0;border-radius:16px;padding:28px 24px;margin-bottom:20px">
+      <div style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:16px">⚠ Importante</div>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:#3D2E1A;line-height:1.8;margin:0 0 12px">Você já realizou sua análise na Trilha Aurora.</p>
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:#5C4A2A;line-height:1.8;margin:0 0 20px">Clique em <strong>Imprimir PDF</strong> para salvar seu resultado antes de sair — você não conseguirá acessar essa análise novamente.</p>
+      <div style="background:#FDF8F0;border-left:3px solid #C9A84C;border-radius:0 8px 8px 0;padding:12px 16px">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:#5C4A2A;margin:0;line-height:1.7">Quando chegar no próximo nível — a Aurora estará aqui para o próximo diagnóstico.</p>
+      </div>
+    </div>
+    <button onclick="acessarMapa()" style="width:100%;background:linear-gradient(90deg,#C9A84C,#9B4A3A);color:#1C1208;border:none;padding:16px;border-radius:30px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-bottom:12px">Ver meu resultado e imprimir →</button>
+    <div id="perfilAviso" style="background:#FFFFFF;border:1px solid #E8E0D0;border-radius:12px;padding:16px 20px;margin-top:8px;text-align:left">
+      <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B7355;margin-bottom:8px">Seu perfil — anote ou tire um print</div>
+      <div id="perfilTexto" style="font-family:'Outfit',sans-serif;font-size:14px;color:#1C1714;font-weight:600;line-height:1.6"></div>
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;color:#8B7355;margin-top:8px">Envie esse perfil no WhatsApp para receber seu Notion personalizado.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOQUEIO -->
+<div class="screen" id="sBloqueio" style="background:#0E0B0A;align-items:center;justify-content:center;padding:48px 24px">
+  <div style="max-width:480px;width:100%;text-align:center">
+    <div style="font-family:'Pinyon Script',cursive;font-size:2.8rem;color:#FAEAB1;margin-bottom:24px">Aurora</div>
+    <div style="background:#1C1714;border:1px solid rgba(212,175,100,0.2);border-radius:16px;padding:28px 24px;margin-bottom:20px">
+      <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.8);line-height:1.8;margin:0 0 16px">Você já realizou sua análise Aurora.</p>
+      <p style="font-family:'Outfit',sans-serif;font-size:14px;color:rgba(245,240,232,0.55);line-height:1.8;margin:0 0 20px">Seu Protocolo Raiz está disponível na plataforma.</p>
+      <div style="border:1px solid rgba(212,175,100,0.2);border-radius:12px;padding:16px;background:rgba(212,175,100,0.04)">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:#FAEAB1;margin:0;line-height:1.7">Quando chegar no próximo nível — volte para o próximo diagnóstico.</p>
+      </div>
+    </div>
+    <p style="font-family:'Outfit',sans-serif;font-size:12px;color:rgba(245,240,232,0.25);margin:0">Aurora · Trilha da Nova Era da Empresária</p>
+  </div>
+</div>
+
+<!-- RELATÓRIO -->
+<div class="screen" id="sRel" style="align-items:flex-start;justify-content:flex-start;background:#0E0B0A"><div style="width:100%;max-width:580px;margin:0 auto" id="relW"></div></div>
+
+<script>
+const blocos=[
+  {id:'b1',t:'O Espelho',i:'◎',s:'Bloco 1 de 4 · Onde você está de verdade'},
+  {id:'b2',t:'O Padrão Comportamental',i:'⟳',s:'Bloco 2 de 4 · Como você opera'},
+  {id:'b3',t:'O Freio Emocional',i:'~',s:'Bloco 3 de 4 · O que trava quando você está quase lá'},
+  {id:'b4',t:'A Origem',i:'◈',s:'Bloco 4 de 4 · De onde vem esse registro'},
+];
+
+const qs=[
+  // BLOCO 1 — O TETO
+  {b:'b1',t:'Qual é o seu faturamento médio hoje?',opts:[
+    {l:'Entre R$ 3k e R$ 5k',   n:1,urg:2,ctrl:0,disp:0,md:2,ms:0,mj:0,cu:0},
+    {l:'Entre R$ 5k e R$ 10k',  n:2,urg:1,ctrl:1,disp:0,md:1,ms:1,mj:0,cu:0},
+    {l:'Entre R$ 10k e R$ 15k', n:3,urg:0,ctrl:2,disp:0,md:0,ms:1,mj:1,cu:0},
+    {l:'Entre R$ 15k e R$ 20k', n:3,urg:0,ctrl:1,disp:1,md:0,ms:0,mj:1,cu:1},
+  ]},
+  {b:'b1',t:'Existe um valor que você chega mas não consegue romper ou sustentar?',opts:[
+    {l:'R$ 5k — chego mas não passo',              n:1,urg:2,ctrl:0,disp:0,md:2,ms:0,mj:0,cu:0},
+    {l:'R$ 10k — às vezes passo mas não sustento', n:2,urg:1,ctrl:1,disp:0,md:1,ms:1,mj:0,cu:0},
+    {l:'R$ 15k — já cheguei mas voltei',           n:3,urg:0,ctrl:2,disp:0,md:0,ms:1,mj:1,cu:0},
+    {l:'R$ 20k — cresci mas não sustento',         n:3,urg:0,ctrl:1,disp:2,md:0,ms:0,mj:1,cu:1},
+  ]},
+  {b:'b1',t:'Qual valor você quer alcançar com consistência nos próximos 3 meses?',opts:[
+    {l:'R$ 5k por mês',   n:1,urg:2,ctrl:0,disp:0,md:1,ms:0,mj:0,cu:0},
+    {l:'R$ 10k por mês',  n:2,urg:1,ctrl:0,disp:0,md:1,ms:0,mj:0,cu:0},
+    {l:'R$ 20k por mês',  n:3,urg:0,ctrl:1,disp:0,md:0,ms:1,mj:0,cu:0},
+    {l:'Acima de R$ 20k', n:4,urg:0,ctrl:0,disp:1,md:0,ms:0,mj:0,cu:1},
+  ]},
+  // BLOCO 2 — O MODO ESFORÇO
+  {b:'b2',t:'Como você descreveria seu padrão de trabalho no negócio?',opts:[
+    {l:'Trabalho muito mas a renda é instável — vivo apagando incêndio',          urg:2,ctrl:0,disp:0,md:1,ms:0,mj:0,cu:0},
+    {l:'Tenho resultado mas tudo depende de mim — não consigo soltar',            urg:0,ctrl:2,disp:0,md:0,ms:1,mj:0,cu:0},
+    {l:'Me esforcei muito mas troquei estratégia antes de validar — recomeçando sempre',urg:0,ctrl:0,disp:2,md:0,ms:0,mj:1,cu:0},
+    {l:'Cresci mas estou sobrecarregada — quanto mais faço, mais acumula',        urg:0,ctrl:2,disp:0,md:0,ms:0,mj:0,cu:1},
+  ]},
+  {b:'b2',t:'Quando o resultado demora ou não vem como esperado, o que você faz?',opts:[
+    {l:'Aceito qualquer cliente ou oportunidade para garantir entrada',     urg:2,ctrl:0,disp:0,md:2,ms:0,mj:0,cu:0},
+    {l:'Revejo tudo, questiono o método e começo a reorganizar',           urg:0,ctrl:2,disp:0,md:0,ms:2,mj:0,cu:0},
+    {l:'Comparo com a concorrência e sinto que estou ficando para trás',   urg:0,ctrl:0,disp:2,md:0,ms:0,mj:2,cu:0},
+    {l:'Trabalho mais horas — se não está funcionando é porque preciso me esforçar mais',urg:1,ctrl:1,disp:0,md:0,ms:0,mj:0,cu:2},
+  ]},
+  // BLOCO 3 — O FREIO EMOCIONAL (situacional → subconsciente responde)
+  {b:'b3',t:'Você fechou mais vendas do que o normal esse mês. O dinheiro entrou. O que acontece nos dias seguintes?',opts:[
+    {l:'Aparece uma conta, um imprevisto, algo que consome — e o saldo volta ao normal',       urg:2,ctrl:0,disp:0,md:2,ms:0,mj:0,cu:2,pf:0,vi:0,mv:0},
+    {l:'Começo a trabalhar mais — como se precisasse justificar esse resultado',               urg:1,ctrl:1,disp:0,md:0,ms:0,mj:0,cu:3,pf:0,vi:0,mv:0},
+    {l:'Fico esperando algo dar errado — uma tensão que não passa',                            urg:1,ctrl:0,disp:0,md:3,ms:0,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Me afasto — reduzo o ritmo, fico menos presente sem entender por quê',                urg:0,ctrl:0,disp:1,md:0,ms:0,mj:0,cu:2,pf:0,vi:0,mv:2},
+    {l:'Sinto um estranhamento — parece irreal, grande demais, fora do lugar',                urg:0,ctrl:0,disp:1,md:0,ms:2,mj:0,cu:0,pf:0,vi:2,mv:0},
+  ]},
+  {b:'b3',t:'Qual dessas frases mais ressoa com o que você sente?',opts:[
+    {l:'"Se eu crescer demais algo pode desestabilizar"',                           urg:1,ctrl:0,disp:0,md:3,ms:0,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'"Quem sou eu para cobrar isso ou ocupar esse espaço?"',                    urg:0,ctrl:0,disp:1,md:0,ms:0,mj:3,cu:0,pf:0,vi:0,mv:0},
+    {l:'"Preciso estar mais preparada antes de dar esse passo"',                   urg:0,ctrl:1,disp:0,md:0,ms:0,mj:0,cu:0,pf:3,vi:0,mv:0},
+    {l:'"Se eu crescer muito vão me julgar ou mudar a forma como me veem"',        urg:0,ctrl:0,disp:1,md:0,ms:0,mj:2,cu:0,pf:0,vi:1,mv:0},
+    {l:'"Se eu crescer demais vou me afastar de quem amo ou deixar de ser eu"',   urg:0,ctrl:0,disp:0,md:0,ms:0,mj:0,cu:0,pf:0,vi:0,mv:3},
+  ]},
+  {b:'b3',t:'Você está num momento de expansão — mais clientes, mais visibilidade, mais resultado. O que você percebe em você?',opts:[
+    {l:'Surge um problema que consome energia ou dinheiro — e tudo para',          urg:2,ctrl:0,disp:0,md:2,ms:0,mj:0,cu:2,pf:0,vi:0,mv:0},
+    {l:'Começo a questionar se estou no caminho certo — e mudo algo',              urg:0,ctrl:1,disp:1,md:0,ms:3,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Evito aparecer mais, cobrar mais, ocupar mais espaço',                     urg:0,ctrl:0,disp:1,md:0,ms:0,mj:2,cu:0,pf:0,vi:2,mv:0},
+    {l:'Reduzo o ritmo — como se precisasse de um freio que eu não pedi',          urg:0,ctrl:1,disp:0,md:0,ms:0,mj:0,cu:2,pf:0,vi:0,mv:2},
+    {l:'Fico sobrecarregada — aceito mais do que devia para não perder o momento', urg:1,ctrl:1,disp:0,md:0,ms:1,mj:0,cu:0,pf:2,vi:0,mv:0},
+  ]},
+  // BLOCO 4 — A ORIGEM (situacional → subconsciente responde)
+  {b:'b4',t:'Quando você pensa na sua relação com dinheiro, qual desses registros mais ressoa com a sua história?',opts:[
+    {l:'Cresci vendo que dinheiro era escasso, difícil ou motivo de conflito',                urg:1,ctrl:0,disp:0,md:2,ms:0,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Fui a primeira da família a prosperar — e isso trouxe culpa ou peso',                urg:0,ctrl:0,disp:0,md:0,ms:0,mj:0,cu:3,pf:0,vi:0,mv:1},
+    {l:'Num relacionamento aprendi que crescer tem um custo emocional alto',                 urg:0,ctrl:0,disp:0,md:1,ms:0,mj:0,cu:1,pf:0,vi:0,mv:2},
+    {l:'Já tive resultado e reconhecimento — e perdi. E isso ficou',                         urg:0,ctrl:0,disp:1,md:2,ms:2,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Passei anos tentando sem sair do lugar — e algo em mim desacreditou',                urg:0,ctrl:0,disp:1,md:0,ms:2,mj:1,cu:0,pf:0,vi:2,mv:0},
+  ]},
+  {b:'b4',t:'Você está num bom momento — as vendas estão entrando, o faturamento aumenta e dá sinais de crescimento. O que acontece dentro de você?',opts:[
+    {l:'Uma voz interna que diz que parece que algo vai dar errado ou que não vai durar',    urg:1,ctrl:0,disp:0,md:3,ms:0,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Me cobro mais — como se precisasse merecer esse resultado',                          urg:0,ctrl:1,disp:0,md:0,ms:0,mj:0,cu:3,pf:1,vi:0,mv:0},
+    {l:'Sinto um estranhamento — parece grande demais, fora do lugar',                      urg:0,ctrl:0,disp:1,md:0,ms:0,mj:0,cu:0,pf:0,vi:3,mv:0},
+    {l:'Fico inquieta — uma ansiedade que não consigo explicar',                             urg:1,ctrl:0,disp:0,md:1,ms:2,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Começo a procrastinar ou reduzir o ritmo sem entender por quê',                     urg:0,ctrl:0,disp:1,md:0,ms:0,mj:0,cu:1,pf:2,vi:0,mv:1},
+  ]},
+  {b:'b4',t:'Quando você imagina seu negócio no próximo nível — o que vem na mente primeiro?',opts:[
+    {l:'Mais responsabilidade comigo e pessoas próximas',                                    urg:0,ctrl:1,disp:0,md:0,ms:0,mj:0,cu:3,pf:0,vi:0,mv:0},
+    {l:'Não quero perder qualidade de vida, relacionamento, quem sou hoje',                 urg:0,ctrl:0,disp:0,md:1,ms:0,mj:0,cu:0,pf:0,vi:0,mv:3},
+    {l:'Já estive perto antes e voltei — por que seria diferente agora',                    urg:0,ctrl:0,disp:1,md:0,ms:3,mj:0,cu:0,pf:0,vi:0,mv:0},
+    {l:'Não consigo me ver lá — parece distante demais',                                    urg:0,ctrl:0,disp:1,md:0,ms:0,mj:0,cu:0,pf:0,vi:3,mv:0},
+    {l:'Uma culpa — como se crescer fosse deixar alguém para trás',                         urg:0,ctrl:0,disp:0,md:0,ms:0,mj:0,cu:3,pf:0,vi:0,mv:1},
+    {l:'Medo de não conseguir sustentar o preço ou a entrega nesse nível',                  urg:0,ctrl:1,disp:0,md:0,ms:1,mj:1,cu:0,pf:1,vi:1,mv:0},
+    {l:'Sinto um medo que não sei explicar — como se crescer de verdade fosse perigoso',    urg:0,ctrl:0,disp:0,md:2,ms:2,mj:0,cu:0,pf:0,vi:0,mv:0},
+  ]},
+];
+const nN={1:'Modo Esforço Base',2:'Modo Esforço Estruturado',3:'Modo Esforço no Limite',4:'Modo Esforço Travado'};
+const nS={1:'Crescendo pelo desgaste',2:'Crescendo com recuo antes de escalar',3:'Travada antes do próximo nível',4:'Travada antes do próximo nível'};
+const nT={1:'R$ 3k – R$ 5k',2:'R$ 5k – R$ 10k',3:'R$ 10k – R$ 15k',4:'R$ 15k – R$ 20k'};
+const nI={
+  1:'Você não trava por falta de capacidade. Você trava porque aprendeu a crescer pelo esforço, não pela escolha. Você avança… mas sempre com desgaste, urgência e excesso. Isso cria renda mas não cria sustentação.',
+  2:'Você estuda, aplica, testa, ajusta. Mas a renda não acompanha o esforço e isso gera uma frustração silenciosa. Você realiza um trabalho de qualidade, mas hesita em ocupar espaço, se posicionar e reivindicar reconhecimento. Esse padrão não indica falta de inteligência ou dedicação. Ele revela um desalinhamento entre quem você é e onde já poderia estar.',
+  3:'Você já provou que é capaz. Já sabe vender. Já tem resultado. Mas existe um ponto em que, justamente quando as coisas começam a dar certo, você começa a se segurar. Não por falta de visão mas por excesso de responsabilidade interna.',
+  4:'Você já provou que é capaz. Já sabe vender. Já tem resultado. Mas existe um ponto em que, justamente quando as coisas começam a dar certo, você começa a se segurar. Não por falta de visão mas por excesso de responsabilidade interna.',
+};
+const nC={
+  1:'A renda entra com esforço. Algo aparece e consome. Você volta ao ponto inicial e recomeça. Não porque falta competência — porque o sistema entende que segurança é movimento constante, não direção.',
+  2:'Você cresce mas não sustenta sem estar em tudo. Delegar parece risco. Soltar parece perder controle. E esse padrão cria um teto que nenhuma estratégia rompe enquanto estiver ativo.',
+  3:'Você avança e recua. Chega perto e trava. Cresce e reduz o ritmo. O padrão se repete toda vez que o próximo nível se aproxima.',
+  4:'Você avança e recua. Chega perto e trava. Cresce e reduz o ritmo. O padrão se repete toda vez que o próximo nível se aproxima.',
+};
+const nEB={1:'Você acredita que reagir rápido é estar segura.',2:'Você acredita que controlar tudo é garantia de resultado.',3:'Você acredita que a próxima estratégia vai ser a certa.',4:'Você acredita que a próxima estratégia vai ser a certa.'};
+const nDec={1:'Parar de crescer pela urgência e começar a crescer pela escolha.',2:'Parar de sustentar pelo controle e começar a crescer pela estrutura.',3:'Parar de buscar a estratégia certa e começar a aplicar com consistência.',4:'Parar de buscar a estratégia certa e começar a aplicar com consistência.'};
+const nTr={
+  1:['Aceitar qualquer cliente para garantir fluxo','Negociar preço por medo de perder','Decisões por urgência, não estratégia','Movimento constante sem direção'],
+  2:['Centralizar tudo em você','Não confiar no processo sem supervisionar','Crescer no esforço e não na estrutura','Provar valor com entrega além do combinado'],
+  3:['Trocar estratégia antes de validar','Comparar antes de consolidar','Buscar validação externa antes de agir','Começar projetos sem finalizar'],
+  4:['Trocar estratégia antes de validar','Comparar antes de consolidar','Buscar validação externa antes de agir','Começar projetos sem finalizar'],
+};
+const nLib={
+  1:['Definir critério mínimo de cliente','Sustentar preço sem compensar','Uma decisão por escolha por dia','Criar entrada previsível simples'],
+  2:['Criar processo e confiar nele','Soltar uma função e sustentar','Definir o que só você pode fazer','Crescer pela estrutura'],
+  3:['Escolher uma estratégia e aplicar 30 dias','Parar de comparar antes de consolidar','Vender o que já existe antes de criar','Agir com o que tem'],
+  4:['Escolher uma estratégia e aplicar 30 dias','Parar de comparar antes de consolidar','Vender o que já existe antes de criar','Agir com o que tem'],
+};
+const fN={md:'Medo de Desestabilizar',ms:'Medo do Sucesso',mj:'Medo do Julgamento',cu:'Culpa e Perda',pf:'Perfeccionismo',vi:'Vergonha e Inadequação',mv:'Medo de Perder Vínculos'};
+const fD={
+  md:'Seu sistema associa crescimento com risco — e por isso trava antes de avançar, mesmo quando o caminho está claro.',
+  ms:'Seu sistema associa crescimento com responsabilidade que você ainda não se sente pronta para assumir.',
+  mj:'Seu sistema associa crescimento com exposição e julgamento — e por isso trava posicionamento e cobrança.',
+  cu:'Seu sistema associa crescimento com perda ou culpa — e por isso recua quando chega perto de escalar.',
+};
+const pTrad={
+  0:'Se crescer vai ter que abrir mão de quem mais importa — e isso ativa culpa antes do resultado.',
+  1:'Se ganhar mais fica responsável por sustentar tudo e todos — e isso ativa medo de não dar conta.',
+  2:'Se virar negócio de verdade vai perder a essência — e isso ativa resistência ao crescimento.',
+  3:'Se crescer demais vai perder a liberdade que te fez empreender — e isso ativa resistência à escala.',
+};
+const fA={
+  1:{md:{t:'Você reage por medo de faltar. A urgência é sua armadura contra a escassez — mas ela te mantém no ciclo que quer sair.',a:'Identificar uma decisão tomada por urgência esta semana e pausar antes de agir.'},ms:{t:'Você aceita tudo porque crescer de verdade parece responsabilidade demais.',a:'Definir um critério mínimo antes de aceitar o próximo cliente ou oportunidade.'},mj:{t:'Você se expõe pouco e aceita muito para não ser julgada por cobrar mais ou dizer não.',a:'Cobrar o valor correto uma vez sem negociar — só para experimentar o que acontece.'},cu:{t:'Você trabalha no limite porque descansar parece traição — o resultado só parece legítimo com sacrifício.',a:'Identificar uma coisa que você faz por culpa, não por resultado — e pausar por 5 dias.'}},
+  2:{md:{t:'Você centraliza porque soltar parece arriscado. O controle dá sensação de segurança — mas é exatamente ele que trava a expansão.',a:'Delegar uma tarefa operacional e não verificar por 3 dias.'},ms:{t:'Você controla tudo porque crescer mais significa responsabilidade que ainda não se sente pronta para ter.',a:'Nomear o que mudaria se você chegasse na sua meta — e olhar para isso com honestidade.'},mj:{t:'Você trabalha muito nos bastidores mas evita aparecer com autoridade.',a:'Criar um conteúdo de posicionamento sem revisar mais de uma vez.'},cu:{t:'Você segura o crescimento porque uma parte sua acredita que chegar lá vai custar algo importante.',a:'Escrever o que você teme perder se alcançar sua meta — e questionar se isso é real.'}},
+  3:{md:{t:'Você avança e recua porque crescer mais parece trazer risco de perder o que construiu.',a:'Identificar a estratégia que já funciona e expandir só ela por 30 dias.'},ms:{t:'Você troca de estratégia porque chegar lá parece grande demais — e mudar adia o momento de testar.',a:'Nomear o que muda na sua vida quando você alcançar o próximo nível.'},mj:{t:'Você evita se posicionar no próximo nível porque ainda não se sente suficiente para ele.',a:'Fazer uma ação de posicionamento no nível que você quer alcançar.'},cu:{t:'Você recua quando cresce porque uma parte sua acredita que expansão cobra um preço emocional alto.',a:'Escrever o que você acredita que vai perder quando escalar — e questionar cada item.'}},
+};
+fA[4]=fA[3];
+
+const rD={
+  1:{obj:'Tirar você do ciclo de urgência e criar a primeira base de escolha.',f1:{d:'Dias 1 a 10',t:'Corte do padrão',a:[{t:'Identifique onde você diz "sim" por medo',d:'Liste 3 situações onde você aceitou algo por urgência — não por escolha. Escolha uma para parar agora.'},{t:'Parar 1 comportamento de urgência',d:'Não negociar preço, não aceitar cliente desalinhado, não ampliar escopo sem reajuste.'},{t:'Defina critério mínimo de cliente',d:'Quem você aceita? Quem não aceita mais? Escreva e cole onde você vende.'}]},f2:{d:'Dias 11 a 20',t:'Ajuste de base',a:[{t:'Criar uma entrada previsível simples',d:'Uma oferta, um preço, uma forma de vender — todo dia. Sem criar nada novo.'},{t:'Parar de negociar preço',d:'Durante 5 dias: se o cliente pedir desconto, sustente o valor.'},{t:'Organizar sua oferta principal',d:'Qual vende com mais facilidade? Foque só nela por 10 dias.'}]},f3:{d:'Dias 21 a 30',t:'Início da virada',a:[{t:'Sustentar uma decisão sem voltar atrás',d:'Escolha uma decisão e não reverta por 5 dias — mesmo com desconforto.'},{t:'Fazer 1 ação por escolha, não por medo',d:'Uma ação que você faria se não estivesse com urgência. Só uma.'},{t:'Registrar o que mudou',d:'O que você parou? O que sentiu diferente? Esse registro reescreve o padrão.'}]},regra:'Se gera urgência imediata, não é estratégia — é o padrão se repetindo.'},
+  2:{obj:'Tirar você do ciclo de controle e criar a primeira estrutura de crescimento.',f1:{d:'Dias 1 a 10',t:'Identifique o que você centraliza',a:[{t:'Liste o que só você faz mas não precisaria',d:'3 tarefas que poderiam ser delegadas ou eliminadas. Escolha uma para soltar.'},{t:'Parar de revisar o que já foi feito',d:'Escolha uma entrega e não revise depois de concluída.'},{t:'Definir estratégico vs. operacional',d:'O que realmente precisa de você? O que pode seguir um processo sem você?'}]},f2:{d:'Dias 11 a 20',t:'Estrutura mínima',a:[{t:'Criar um processo simples',d:'Documente em 5 passos algo que você faz repetidamente.'},{t:'Delegar uma função e não interferir',d:'Escolha algo para delegar e sustente a decisão sem verificar por 5 dias.'},{t:'Ajustar preço sem compensar',d:'Se você cobra X, entregue exatamente X — sem extras por insegurança.'}]},f3:{d:'Dias 21 a 30',t:'Soltura e expansão',a:[{t:'Tirar 1 decisão da sua mão',d:'Identifique uma microdecisão que consome energia e delegue de vez.'},{t:'Repetir o que já funciona',d:'Não crie nada novo. Pegue o que deu resultado e repita com consistência.'},{t:'Medir resultado sem estar em tudo',d:'O que funcionou sem você supervisionar? Esse é o caminho da expansão.'}]},regra:'Se você precisa estar presente para funcionar, ainda é controle — não estrutura.'},
+  3:{obj:'Tirar você do ciclo de dispersão e criar o primeiro eixo de consistência.',f1:{d:'Dias 1 a 10',t:'Escolha uma direção',a:[{t:'Definir uma única estratégia por 21 dias',d:'Qual estratégia você vai aplicar — e só ela? Escreva e comprometa-se.'},{t:'Parar de acompanhar concorrentes',d:'Por 7 dias: sem olhar o que os outros estão fazendo. Foco só no seu processo.'},{t:'Finalizar antes de começar',d:'Quais projetos estão incompletos? Finalize um antes de começar outro.'}]},f2:{d:'Dias 11 a 20',t:'Consistência antes de escala',a:[{t:'Vender o que já existe',d:'Não crie nada novo. Pegue o que você tem e ofereça todos os dias por 7 dias.'},{t:'Parar de buscar validação antes de agir',d:'Uma decisão por dia sem pedir opinião. A prontidão vem depois da ação.'},{t:'Aplicar por 10 dias sem mudar',d:'Escolha uma ação de venda ou conteúdo e repita por 10 dias sem ajustar.'}]},f3:{d:'Dias 21 a 30',t:'Direção sustentada',a:[{t:'Medir o que a consistência gerou',d:'O que aconteceu quando você parou de mudar? Qual foi o resultado de aplicar por 15 dias?'},{t:'Aparecer sem esperar estar pronta',d:'Uma ação de posicionamento por dia — sem revisar mais de uma vez.'},{t:'Registrar o padrão que mudou',d:'O que você não trocou? O que sustentou? Esse é o começo da sua consistência.'}]},regra:'Se gera vontade de mudar antes de validar, esse é o padrão. Aplicar é a prática.'},
+};
+rD[4]=rD[3];
+
+let uName='',uWpp='',ans=[],curQ=0,rN=1,rF='md',rP=0;
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function chkN(){
+  const v=document.getElementById('nameIn').value.trim();
+  const w=document.getElementById('wppIn').value.trim();
+  const b=document.getElementById('btnN');
+  const ok=v&&w;
+  b.style.opacity=ok?'1':'0.35';
+  b.style.pointerEvents=ok?'auto':'none';
+}
+
+function goQuiz(){
+  const v=document.getElementById('nameIn').value.trim();
+  const w=document.getElementById('wppIn').value.trim();
+  if(!v||!w)return;
+  uName=v;
+  uWpp=w;
+  ans=[];curQ=0;
+  document.getElementById('prog').classList.add('on');
+  go('sQuiz');renderQ(0);
+}
+
+function updP(){
+  const d=ans.filter(a=>a!==undefined).length;
+  document.getElementById('pf').style.width=Math.round(d/qs.length*100)+'%';
+  document.getElementById('pn').textContent=d+' / '+qs.length;
+}
+
+function renderQ(idx){
+  updP();
+  const q=qs[idx],sel=ans[idx]!==undefined?ans[idx]:-1,isL=idx===qs.length-1;
+  const pb=idx>0?qs[idx-1].b:null,showB=q.b!==pb,b=blocos.find(x=>x.id===q.b);
+  document.getElementById('qW').innerHTML=`
+    ${showB?`<div class="bloco-h anim"><div style="font-size:16px">${b.i}</div><div><div class="bloco-t">${b.t}</div><div class="bloco-s">${b.s}</div></div></div>`:''}
+    <div class="qcard anim ${sel>=0?'ans':''}">
+      <div class="qn">Pergunta ${idx+1}</div>
+      <div class="qt">${q.t}</div>
+      <div class="opts">
+        ${q.opts.map((o,oi)=>`
+          <div class="opt ${sel===oi?'sel':''}" onclick="pick(${idx},${oi})">
+            <div class="orad"><div class="odot"></div></div>
+            <span class="otxt">${o.l}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+    ${isL?`<div class="qnav"><button class="btn-q" onclick="calcRes()" ${sel<0?'disabled':''}>Ver meu diagnóstico ✦</button></div>`:'<div style="height:8px"></div>'}`;
+}
+
+function pick(qi,oi){
+  ans[qi]=oi;renderQ(qi);
+  const isL=qi===qs.length-1;
+  setTimeout(()=>{
+    if(isL){calcRes();}
+    else{
+      const w=document.getElementById('qW');
+      w.style.animation='sout 0.2s ease both';
+      setTimeout(()=>{curQ++;w.style.animation='';renderQ(curQ);window.scrollTo({top:0,behavior:'smooth'});},200);
+    }
+  },420);
+}
+
+function calcRes(){
+  // ── BLOCO 1 (P1,P2,P3) → NÍVEL / TETO ──
+  // rN definido diretamente pela P2 (teto que não rompe)
+  const tetoRnMap={0:1,1:2,2:3,3:4};
+  rN=tetoRnMap[ans[1]!==undefined?ans[1]:0]||1;
+  const tetoValMap={0:'R$ 5k',1:'R$ 10k',2:'R$ 15k',3:'R$ 20k'};
+  window.rTetoReal=tetoValMap[ans[1]!==undefined?ans[1]:0]||'R$ 5k';
+
+  // ── BLOCO 2 (P4,P5) → MODO DE ESFORÇO ──
+  const scM={urg:0,ctrl:0,disp:0};
+  [3,4].forEach(qi=>{
+    if(ans[qi]===undefined)return;
+    const o=qs[qi].opts[ans[qi]];
+    // A=Urgência, B=Controle, C=Dispersão, D=Controle
+    const modoMap={0:'urg',1:'ctrl',2:'disp',3:'ctrl'};
+    const modo=modoMap[ans[qi]];
+    if(modo)scM[modo]+=2;
+    // também conta pontos do próprio objeto
+    ['urg','ctrl','disp'].forEach(k=>{scM[k]+=(o[k]||0);});
+  });
+  const modoWinner=Object.entries(scM).sort((a,b)=>b[1]-a[1])[0][0];
+  // mapeia modo para código usado nas rotas
+  const modoToN={urg:1,ctrl:2,disp:3};
+  // guarda modo separado do nível (rN é o teto, rModo é o padrão operacional)
+  window.rModo=modoWinner;
+
+  // ── BLOCO 3 (P6,P7,P8) + BLOCO 4 (P9,P10,P11) → FREIO EMOCIONAL CRUZADO ──
+  const scF={md:0,ms:0,mj:0,cu:0,pf:0,vi:0,mv:0};
+  [5,6,7,8,9,10].forEach(qi=>{
+    if(ans[qi]===undefined)return;
+    const o=qs[qi].opts[ans[qi]];
+    ['md','ms','mj','cu','pf','vi','mv'].forEach(k=>{scF[k]+=(o[k]||0);});
+  });
+  const sortedF=Object.entries(scF).sort((a,b)=>b[1]-a[1]);
+  rF=sortedF[0][0];
+  window.rF2=sortedF[1]&&sortedF[1][1]>0?sortedF[1][0]:null;
+
+  // centro energético baseado no freio
+  const centroMap={
+    md:'plexo',ms:'plexo',pf:'plexo',
+    mj:'cardiaco',vi:'cardiaco',
+    cu:'raiz',mv:'raiz'
+  };
+  const centroNomeMap={
+    plexo:'Centro de Poder (Plexo Solar)',
+    cardiaco:'Centro de Valor (Cardíaco)',
+    raiz:'Centro de Segurança (Raiz)'
+  };
+  window.rCentroNome=centroNomeMap[centroMap[rF]]||'Centro de Poder (Plexo Solar)';
+  window.rCentro=centroMap[rF]||'plexo';
+
+  // ── PILAR + IDENTIDADE FINANCEIRA ──
+  const pilarMap={plexo:'Autoridade',cardiaco:'Posicionamento Pessoal',raiz:'Permissão'};
+  const identidadeMap={
+    'Autoridade':'Identidade da Especialista',
+    'Posicionamento Pessoal':'Identidade da Executora',
+    'Permissão':'Identidade da Construtora',
+  };
+  const pilarDescMap={
+    'Autoridade':'Você sabe que tem capacidade mas não ocupa o espaço que já é seu. O campo busca segurança na competência, mas ainda não se sente autorizado na liderança e na visibilidade.',
+    'Posicionamento Pessoal':'Você entrega muito mas não recebe proporcionalmente ao que vale. O campo busca segurança na entrega, mas trava na hora de cobrar e ser reconhecida pelo valor.',
+    'Permissão':'Você quer crescer mas algo interno não se sente seguro para receber e sustentar. O campo busca segurança no esforço, mas recua quando a prosperidade chega.',
+  };
+  const identidadeTradMap={
+    'Autoridade':'O desequilíbrio no pilar da Autoridade indica ativação da síndrome da impostora. Mesmo possuindo capacidade e entrega, o campo não reconhece internamente sua legitimidade para ocupar o lugar de liderança e expansão financeira.',
+    'Posicionamento Pessoal':'Há desequilíbrio no campo do valor pessoal, gerando dificuldade em sustentar preço, posicionamento e retorno financeiro proporcional ao que é entregue.',
+    'Permissão':'Há desequilíbrio no campo do merecimento, indicando ausência de permissão interna para sustentar prosperidade. Quando o faturamento cresce, o sistema ativa travas inconscientes que geram perdas, interrupções ou instabilidade financeira.',
+  };
+  window.rPilar=pilarMap[window.rCentro]||'Autoridade';
+  window.rIdentidade=identidadeMap[window.rPilar]||'Identidade da Especialista';
+  window.rPilarDesc=pilarDescMap[window.rPilar];
+  window.rIdentidadeTrad=identidadeTradMap[window.rPilar];
+
+  // origem do registro — P9 (índice 8)
+  const origemMap={
+    0:'O registro veio de um ambiente de escassez — onde falta era o estado natural.',
+    1:'O registro veio da culpa de ser a primeira a prosperar — crescer ativou peso e responsabilidade.',
+    2:'O registro veio de um relacionamento — onde crescer teve um custo emocional alto.',
+    3:'O registro veio de uma perda — você já teve e perdeu, e o campo aprendeu a se proteger.',
+    4:'O registro veio da frustração acumulada — anos tentando sem sair do lugar desacreditaram o campo.',
+  };
+  window.rOrigem=origemMap[ans[8]!==undefined?ans[8]:0];
+
+  // comportamentos manifestados por freio
+  const comportMap={
+    md:{
+      comp:['adia decisões importantes','aceita clientes fora do perfil','negocia preço por insegurança','reduz o ritmo quando começa a crescer'],
+      imp:['autossabotagem financeira','faturamento instável','dificuldade de sustentar crescimento']
+    },
+    ms:{
+      comp:['procrastina decisões importantes','questiona o que já está funcionando','muda estratégia antes de validar','cria movimento para não chegar no resultado'],
+      imp:['instabilidade constante','sensação de estar sempre recomeçando','crescimento interrompido']
+    },
+    pf:{
+      comp:['adia lançamentos','exige perfeição antes de agir','revisa excessivamente','espera estar pronta'],
+      imp:['paralisia','excesso de preparação sem execução','atraso no crescimento']
+    },
+    mj:{
+      comp:['evita se posicionar','cobra abaixo do valor','aparece menos do que poderia','busca aprovação antes de agir'],
+      imp:['baixa autoridade percebida','dificuldade de crescer na visibilidade','subprecificação']
+    },
+    vi:{
+      comp:['cobra abaixo do valor','depende de validação externa','hesita em se apresentar','minimiza suas conquistas'],
+      imp:['dificuldade de vender com confiança','travamento em crescimento','autossabotagem sutil']
+    },
+    mr:{
+      comp:['evita fazer ofertas','reduz preço para não ouvir não','espera o cliente tomar iniciativa','procrastina na venda'],
+      imp:['baixa conversão','faturamento abaixo do potencial','dependência de sorte']
+    },
+    cu:{
+      comp:['drena o dinheiro antes de estabilizar','reduz o ritmo quando dá certo','trabalha abaixo do valor','se sente desconfortável ao ganhar mais'],
+      imp:['instabilidade financeira','dificuldade de acumular','ciclo de ganho e perda']
+    },
+    mv:{
+      comp:['segura o crescimento quando começa a se destacar','minimiza conquistas','cobra menos para não afastar','evita visibilidade'],
+      imp:['teto financeiro invisível','crescimento travado','dificuldade de expansão']
+    },
+  };
+  window.rComport=(comportMap[rF]||{comp:[]}).comp.slice(0,4);
+  window.rImpact=(comportMap[rF]||{imp:[]}).imp.slice(0,3);
+  // centro do freio secundário
+  const rCentro2=window.rF2?centroMap[window.rF2]:null;
+  // se centros diferentes, mostrar os dois
+  window.rCentroCombo=(rCentro2&&rCentro2!==window.rCentro)
+    ?window.rCentro+'+'+rCentro2
+    :window.rCentro;
+
+  document.getElementById('prog').classList.remove('on');
+  go('sRes');
+  buildRes();
+}
+
+function buildRes(){
+  const ea=fA[rN]?fA[rN][rF]:{t:'',a:''};
+  const trava=nTr[rN].map(s=>`<div class="chip r">${s}</div>`).join('');
+  const libera=nLib[rN].map(s=>`<div class="chip s">${s}</div>`).join('');
+
+  document.getElementById('resW').innerHTML=`
+    <!-- ESPELHO -->
+    <div class="espelho" id="espDiv" style="background:#0E0B0A;padding:48px 24px">
+      <div class="esp-w" style="max-width:520px;width:100%;text-align:left">
+
+        <!-- Saudação -->
+        <div style="font-family:'Pinyon Script',cursive;font-size:clamp(2.2rem,7vw,3rem);color:#FAEAB1;margin-bottom:32px;line-height:1.1" id="e1">
+          ${uName}.
+        </div>
+
+        <!-- Card principal -->
+        <div style="background:#1C1714;border-radius:20px;padding:32px 28px;margin-bottom:20px" id="e2">
+          <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.82);line-height:1.9;margin:0 0 16px">
+            Antes de você ver o seu resultado, deixa eu te mostrar uma coisa.
+          </p>
+          <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.75);line-height:1.9;margin:0 0 20px">
+            O que você respondeu até aqui não é só sobre faturamento… é sobre um padrão.
+          </p>
+
+          <!-- Destaque padrão -->
+          <div style="border:1px solid rgba(250,234,177,0.25);border-radius:14px;padding:18px 20px;background:rgba(250,234,177,0.04);margin-bottom:20px">
+            <p style="font-family:'Outfit',sans-serif;font-size:14px;color:rgba(245,240,232,0.7);line-height:1.9;margin:0 0 8px">Um padrão silencioso, que influencia:</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#FAEAB1">· suas decisões</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#FAEAB1">· seu posicionamento</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#FAEAB1">· e o quanto você realmente se permite crescer</div>
+            </div>
+          </div>
+
+          <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.75);line-height:1.9;margin:0 0 8px">
+            Talvez você nunca tenha parado pra olhar isso com clareza.
+          </p>
+          <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.75);line-height:1.9;margin:0 0 20px">
+            Mas ele está lá. E não surgiu por acaso.
+          </p>
+
+          <!-- Destaque ciclo -->
+          <div style="border-left:3px solid rgba(250,234,177,0.35);border-radius:0 10px 10px 0;padding:14px 18px;background:rgba(250,234,177,0.03);margin-bottom:0">
+            <p style="font-family:'Outfit',sans-serif;font-size:14px;color:rgba(245,240,232,0.6);line-height:1.9;margin:0 0 8px">E é por isso que você:</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:14px;color:rgba(245,240,232,0.55)">· chega perto… mas não sustenta</div>
+              <div style="font-size:14px;color:rgba(245,240,232,0.55)">· tenta avançar… mas recua</div>
+              <div style="font-size:14px;color:rgba(245,240,232,0.55)">· cresce… mas volta</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destaque final -->
+        <div style="background:#1C1714;border-radius:20px;padding:28px;margin-bottom:28px;border-left:3px solid rgba(250,234,177,0.5)" id="e3">
+          <p style="font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;color:#FAEAB1;line-height:1.9;margin:0 0 12px">
+            Mas tem uma boa notícia.
+          </p>
+          <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.75);line-height:1.9;margin:0 0 16px">
+            A partir de agora, isso deixa de ser invisível.
+          </p>
+          <p style="font-family:'Outfit',sans-serif;font-size:15px;color:rgba(245,240,232,0.75);line-height:1.9;margin:0">
+            O que você vai ver não é só uma análise. É um <span style="color:#FAEAB1;font-style:italic">espelho claro do padrão que está travando o seu crescimento</span> — e o ponto exato onde isso pode começar a mudar.
+          </p>
+        </div>
+
+        <button class="btn-p" id="espBtn" onclick="showNom()" style="opacity:0;transition:opacity 0.5s;width:100%">Ver minha trilha →</button>
+      </div>
+    </div>
+
+
+
+    <!-- DIAGNÓSTICO -->
+    <div id="viradaDiv" style="display:none;width:100%;min-height:100vh;background:#0E0B0A;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;box-sizing:border-box">
+      <div style="max-width:420px;margin:0 auto">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,5vw,2.2rem);font-style:italic;color:#FAEAB1;line-height:1.5;margin-bottom:16px">
+          Toda empresária de sucesso<br>tem um ponto de virada.
+        </div>
+        <div style="font-family:'Pinyon Script',cursive;font-size:clamp(2rem,7vw,3rem);color:#FAEAB1;line-height:1.2;margin-bottom:48px">
+          Aurora é o seu.
+        </div>
+        <button id="viradaBtn" onclick="showB1()" style="opacity:0;pointer-events:none;transition:opacity 0.6s;width:100%;background:linear-gradient(90deg,#C9A84C,#9B4A3A);color:#1C1208;border:none;padding:16px;border-radius:30px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer">
+          Ver minha trilha →
+        </button>
+      </div>
+    </div>
+
+    <!-- BLOCO 1 -->
+    <div id="b1Div" style="display:none;width:100%"></div>
+
+    <!-- BLOCO 2 -->
+    <div id="b2Div" style="display:none;width:100%"></div>
+
+    <!-- BLOCO 3 -->
+    <div id="b3Div" style="display:none;width:100%"></div>
+
+    <!-- BLOCO 4 -->
+    <div id="b4Div" style="display:none;width:100%"></div>`;
+
+  animEsp();
+}
+
+function animEsp(){
+  ['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10'].forEach((id,i)=>{
+    setTimeout(()=>{const el=document.getElementById(id);if(el)el.classList.add('vis');},400+i*480);
+  });
+  setTimeout(()=>{const b=document.getElementById('espBtn');if(b)b.style.opacity='1';},800);
+}
+
+function showMandala(){
+  showNom();
+}
+
+function showNom(){
+  showDiag();
+}
+
+function showDiag(){
+  document.getElementById('espDiv').style.display='none';
+  const v=document.getElementById('viradaDiv');
+  if(v){
+    v.style.display='flex';
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>{
+      const btn=document.getElementById('viradaBtn');
+      if(btn){btn.style.opacity='1';btn.style.pointerEvents='auto';}
+    },1800);
+  }
+}
+
+function card(ico, titulo, subtitulo, conteudo, btnLabel, btnFn){
+  return '<div style="background:#0E0B0A;min-height:100vh;padding:48px 24px;box-sizing:border-box;width:100%">'
+    +'<div style="max-width:520px;margin:0 auto">'
+    +'<div style="text-align:center;margin-bottom:20px">'
+    +'<span style="font-family:\'Outfit\',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(250,234,177,0.45);border:1px solid rgba(250,234,177,0.15);border-radius:30px;padding:5px 16px">'+subtitulo+'</span>'
+    +'</div>'
+    +'<div style="font-family:\'Pinyon Script\',cursive;font-size:clamp(2.2rem,7vw,3rem);color:#FAEAB1;text-align:center;margin-bottom:6px;line-height:1.1">'+titulo+'</div>'
+    +'<div style="font-family:\'Outfit\',sans-serif;font-size:11px;color:rgba(245,240,232,0.3);text-align:center;letter-spacing:2px;margin-bottom:36px">análise personalizada</div>'
+    +'<div style="background:#1C1714;border-radius:20px;padding:28px 24px;margin-bottom:20px">'+conteudo+'</div>'
+    +'<button class="btn-p" onclick="'+btnFn+'" style="width:100%">'+btnLabel+'</button>'
+    +'</div></div>';
+}
+
+function txt(t){return `<p style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:400;color:rgba(245,240,232,0.78);line-height:1.9;margin-bottom:14px">${t}</p>`;}
+function hl(t){return `<span style="color:rgba(245,240,232,0.95);font-style:italic">${t}</span>`;}
+function hg(t){return `<span style="color:#FAEAB1;font-style:italic">${t}</span>`;}
+function hw(t){return `<span style="color:#FAEAB1;font-style:italic">${t}</span>`;}
+function ciclo(items){return `<div style="margin:14px 0">${items.map(i=>`<div style="display:flex;gap:10px;padding:9px 14px;background:rgba(255,255,255,0.03);border-left:2px solid rgba(250,234,177,0.25);border-radius:0 8px 8px 0;margin-bottom:7px"><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:15px;color:rgba(245,240,232,0.62)">${i}</p></div>`).join('')}</div>`;}
+function dest(t){return `<div style="background:rgba(212,175,100,0.06);border-left:3px solid rgba(250,234,177,0.4);border-radius:0 10px 10px 0;padding:16px 20px;margin:16px 0"><p style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;color:rgba(245,240,232,0.85);line-height:1.85;margin:0;font-style:italic">${t}</p></div>`;}
+
+// Teto labels from answers
+function tetoLabel(n){return window.rTetoReal||{1:'R$ 5k',2:'R$ 10k',3:'R$ 20k',4:'R$ 20k'}[n]||'R$ 5k';}
+function tetoMeta(n){return {1:'R$ 10k',2:'R$ 20k',3:'Acima de R$ 20k',4:'Acima de R$ 20k'}[n]||'R$ 10k';}
+function tetoAtual(n){return {1:'entre R$ 3k e R$ 5k',2:'entre R$ 5k e R$ 10k',3:'entre R$ 10k e R$ 20k',4:'entre R$ 15k e R$ 20k'}[n]||'entre R$ 3k e R$ 5k';}
+
+function buildB1(){
+  const freioNome2=window.rF2?fN[window.rF2]:null;
+  const centroDesc={plexo:'poder pessoal e expansão',cardiaco:'valor, visibilidade e merecimento',raiz:'segurança, base e pertencimento'};
+
+  const corpo=`
+    ${txt('Até aqui você entendeu duas coisas importantes.')}
+    ${txt('Existe um limite invisível — e ele não é falta de capacidade.')}
+    ${txt('Agora você vai entender a camada mais profunda que explica tudo isso.')}
+
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:10px">O que é identidade financeira</div>
+      ${txt('Sua Identidade Financeira é quem você acredita ser em relação ao dinheiro. É a sua autoimagem financeira.')}
+      ${txt('É a partir dela que você decide, age, cobra — e sustenta ou não os seus ganhos. Ela não foi escolhida. Foi construída por experiências e registros que hoje operam de forma automática.')}
+    </div>
+
+    <div style="background:linear-gradient(135deg,rgba(212,175,100,0.08),rgba(201,123,110,0.06));border:1px solid rgba(212,175,100,0.3);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,100,0.6);margin-bottom:14px">✦ Identidade financeira ativa</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,4vw,1.8rem);font-style:italic;color:#FAEAB1;margin-bottom:12px;line-height:1.2">${window.rIdentidade||'Identidade da Especialista'}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <span style="background:rgba(212,175,100,0.12);border:1px solid rgba(212,175,100,0.25);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;color:#FAEAB1">Pilar ${window.rPilar||'Autoridade'}</span>
+        <span style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:4px 12px;font-size:11px;color:rgba(245,240,232,0.5)">${window.rCentroNome||''}</span>
+      </div>
+      ${txt(window.rPilarDesc||'')}
+      ${dest(window.rIdentidadeTrad||'')}
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-family:'Pinyon Script',cursive;font-size:1.8rem;color:#D4AF64;margin-bottom:10px">Seu freio emocional</div>
+      ${txt('Essa é a emoção dominante que ativa quando você começa a sair do seu nível atual.')}
+
+      <div style="background:rgba(201,123,110,0.08);border:1px solid rgba(201,123,110,0.22);border-radius:10px;padding:16px 20px;margin:14px 0">
+        <div style="font-size:14px;font-weight:600;color:#E8A090;margin-bottom:6px">${fN[rF]||''}${freioNome2?' + '+freioNome2:''}</div>
+        <div style="font-size:11px;color:rgba(201,168,76,0.6);margin-bottom:8px">${window.rCentroNome||''} · ${centroDesc[window.rCentro||'plexo']}</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(245,240,232,0.75);line-height:1.6;margin:0">Seu sistema associa crescimento com algo que precisa ser protegido e por isso trava antes de avançar, mesmo quando o caminho está claro.</p>
+      </div>
+
+      ${txt('Pode ser sutil. Mas é suficiente para interferir em todas as suas decisões porque o que define o seu crescimento não é só estratégia.')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px 18px">
+        <div style="font-family:'Pinyon Script',cursive;font-size:1.4rem;color:#D4AF64;margin-bottom:10px">O que faz sem perceber</div>
+        ${(window.rComport||[]).map(c=>`<div style="font-size:13px;color:rgba(245,240,232,0.55);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04)">· ${c}</div>`).join('')}
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px 18px">
+        <div style="font-family:'Pinyon Script',cursive;font-size:1.4rem;color:#D4AF64;margin-bottom:10px">Impacto no negócio</div>
+        ${(window.rImpact||[]).map(i=>`<div style="font-size:13px;color:rgba(245,240,232,0.55);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04)">· ${i}</div>`).join('')}
+      </div>
+    </div>`;
+
+  return card('◎','O Espelho','Bloco 1 de 3 · Sua Identidade',corpo,'Ver a origem desse padrão →','showB2()');
+}
+
+function buildB2(){
+  const registroTextos={
+    0:'O registro veio de um ambiente de escassez. Falta era o estado natural — e o campo aprendeu que crescer além de um certo ponto colocava a segurança em risco.',
+    1:'O registro veio da culpa de ser a primeira a prosperar. Crescer ativou um peso — como se avançar significasse se afastar da origem ou trair quem ficou.',
+    2:'O registro veio de um relacionamento onde crescer teve um custo emocional alto. O campo aprendeu que expansão e perda caminham juntas.',
+    3:'O registro veio de uma perda. Você já teve resultado e reconhecimento — e perdeu. O campo aprendeu a se proteger antes de chegar lá de novo.',
+    4:'O registro veio da frustração acumulada. Anos tentando sem sair do lugar — e algo no campo desacreditou que crescer de verdade fosse possível para você.',
+  };
+
+  const emocaoTextos={
+    0:'Uma voz interna que avisa que não vai durar ou que algo vai dar errado.',
+    1:'Uma cobrança interna — como se precisasse merecer o resultado antes de recebê-lo.',
+    2:'Um estranhamento — como se aquele nível fosse grande demais, fora do lugar.',
+    3:'Uma inquietação — uma ansiedade que aparece sem explicação clara.',
+    4:'Uma paralisia — o ritmo reduz, a ação trava, sem entender por quê.',
+  };
+
+  const promessaTextos={
+    0:'Se eu crescer, vou ter mais responsabilidade comigo e com as pessoas próximas.',
+    1:'Se eu crescer, vou perder qualidade de vida, meus relacionamentos ou quem eu sou hoje.',
+    2:'Se eu crescer, vai ser diferente desta vez? Já estive perto antes e voltei.',
+    3:'Se eu crescer, não consigo me ver lá. Parece distante demais para ser real.',
+    4:'Se eu crescer, vou deixar alguém para trás — e isso me gera culpa.',
+    5:'Se eu crescer, não vou conseguir sustentar o preço ou a entrega nesse nível.',
+    6:'Se eu crescer de verdade, algo perigoso pode acontecer — mesmo sem saber explicar o quê.',
+  };
+
+  const rOrigIdx=ans&&ans[8]!==undefined?ans[8]:0;
+  const rEmocIdx=ans&&ans[9]!==undefined?ans[9]:0;
+  const rPromIdx=ans&&ans[10]!==undefined?ans[10]:0;
+
+  const registroTxt=registroTextos[rOrigIdx]||registroTextos[0];
+  const emocaoTxt=emocaoTextos[rEmocIdx]||emocaoTextos[0];
+  const promessaTxt=promessaTextos[rPromIdx]||promessaTextos[0];
+
+  const corpo=`
+    ${txt('Toda identidade financeira foi construída em algum momento da sua história.')}
+    ${txt('Por uma experiência. Uma perda. Uma frase que ficou. Um ambiente que ensinou ao seu campo o que era seguro e o que era perigoso em relação a dinheiro.')}
+
+    <div style="background:rgba(212,175,100,0.06);border:1px solid rgba(212,175,100,0.2);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-family:'Pinyon Script',cursive;font-size:1.6rem;color:#D4AF64;margin-bottom:10px">O registro que ficou</div>
+      ${txt(registroTxt)}
+      ${txt('Esse registro não foi escolhido. Ele foi instalado. E a partir dele o seu sistema aprendeu uma regra silenciosa sobre crescer.')}
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-family:'Pinyon Script',cursive;font-size:1.6rem;color:#D4AF64;margin-bottom:10px">A emoção que ficou no campo</div>
+      ${txt('Quando você está perto de crescer de verdade, existe uma emoção que aparece antes de qualquer pensamento.')}
+      <div style="background:rgba(201,123,110,0.08);border:1px solid rgba(201,123,110,0.2);border-radius:10px;padding:14px 18px;margin:12px 0">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(245,240,232,0.8);line-height:1.6;margin:0">${emocaoTxt}</p>
+      </div>
+      ${txt('Ela não é fraqueza. É o campo respondendo ao que aprendeu que crescer significa.')}
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-family:'Pinyon Script',cursive;font-size:1.6rem;color:#D4AF64;margin-bottom:10px">A promessa inconsciente</div>
+      ${txt('Existe uma crença que opera no fundo — silenciosa, automática, anterior a qualquer decisão.')}
+      <div style="background:rgba(212,175,100,0.05);border-left:3px solid rgba(212,175,100,0.3);border-radius:0 10px 10px 0;padding:14px 18px;margin:12px 0">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:#FAEAB1;line-height:1.6;margin:0">${promessaTxt}</p>
+      </div>
+      ${txt('Essa promessa não é verdade. Mas o seu sistema age como se fosse. E é por isso que o teto se repete.')}
+    </div>`;
+
+  return card('◈','A Raiz','Bloco 2 de 3 · De onde vem',corpo,'Ver como isso criou meu teto →','showB3()');
+}
+
+function showB1(){
+  const vd=document.getElementById('viradaDiv');
+  if(vd)vd.style.display='none';
+  const espDiv=document.getElementById('espDiv');
+  if(espDiv)espDiv.style.display='none';
+  document.getElementById('b2Div').style.display='none';
+  document.getElementById('b3Div').style.display='none';
+  document.getElementById('b4Div').style.display='none';
+  const b1=document.getElementById('b1Div');
+  b1.style.display='block';
+  if(!b1.innerHTML.trim())b1.innerHTML=buildB1();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showB2(){
+  document.getElementById('b1Div').style.display='none';
+  const b2=document.getElementById('b2Div');
+  b2.style.display='block';
+  if(!b2.innerHTML.trim())b2.innerHTML=buildB2();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showB3(){
+  document.getElementById('b2Div').style.display='none';
+  const b3=document.getElementById('b3Div');
+  b3.style.display='block';
+  b3.innerHTML=buildB3();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildB3(){
+  const freioTextos={
+    md:{
+      nome:'Medo de Desestabilizar',
+      padrao:'Seu sistema associa crescimento com risco de perder o que construiu.',
+      percebe:'No seu padrão, esse freio se manifesta como medo de que crescer mais possa desestabilizar o que você já construiu com tanto esforço. Como se expandir colocasse em risco o que já existe.',
+      percebido:'risco',
+      sistema:'No fundo, esse caminho leva ao mesmo ponto: crescer ativa uma sensação de instabilidade.',
+      comporta:'adiar decisões, voltar para padrões antigos, reduzir o ritmo ou criar situações que te fazem desacelerar.',
+      virada:'Porque o seu próximo nível não é sobre se sentir segura antes de avançar. É sobre se tornar capaz de sustentar o desconforto sem voltar para o padrão antigo.',
+    },
+    ms:{
+      nome:'Medo do Sucesso',
+      padrao:'Seu sistema associa crescimento com responsabilidade que ainda não se sente pronta para assumir.',
+      percebe:'No seu padrão, esse freio se manifesta como medo de chegar lá e não conseguir sustentar. Como se crescer exigisse uma versão sua que ainda não está pronta para aparecer.',
+      percebido:'peso',
+      sistema:'No fundo, esse caminho leva ao mesmo ponto: crescer ativa uma sensação de que algo vai ser cobrado de você.',
+      comporta:'adiar decisões, questionar o que está funcionando, mudar de estratégia antes de validar ou criar movimento para não precisar chegar.',
+      virada:'Porque o seu próximo nível não é sobre se sentir pronta antes de avançar. É sobre se tornar capaz de sustentar a responsabilidade sem recuar quando ela aparece.',
+    },
+    mj:{
+      nome:'Medo do Julgamento',
+      padrao:'Seu sistema associa crescimento com exposição e julgamento.',
+      percebe:'No seu padrão, esse freio se manifesta como medo de ser vista de forma diferente. Como se cobrar mais, aparecer mais ou ocupar um espaço maior colocasse você em uma posição de julgamento que ainda não está pronta para enfrentar.',
+      percebido:'exposição',
+      sistema:'No fundo, esse caminho leva ao mesmo ponto: crescer ativa uma sensação de que você vai ser observada e cobrada.',
+      comporta:'cobrar abaixo do valor, evitar se posicionar, aparecer menos do que poderia ou trabalhar muito nos bastidores sem avançar na frente.',
+      virada:'Porque o seu próximo nível não é sobre se sentir segura para aparecer. É sobre se tornar capaz de ocupar o espaço que o crescimento exige sem precisar de aprovação para avançar.',
+    },
+    cu:{
+      nome:'Culpa e Perda',
+      padrao:'Seu sistema associa crescimento com perda de algo ou alguém importante.',
+      percebe:'No seu padrão, esse freio se manifesta como medo de que crescer mude quem você é ou afaste quem você ama.',
+      percebido:'separação',
+      sistema:'No fundo, crescer ativa uma sensação de que algo vai ser perdido.',
+      comporta:'segurar o crescimento, drenar o que entra antes de estabilizar ou reduzir o ritmo quando começa a dar certo.',
+      virada:'Seu próximo nível não é sobre abrir mão de quem você ama. É sobre crescer sem precisar escolher entre o resultado e o pertencimento.',
+      centro:'Raiz',
+      corCentro:'rgba(201,123,110,0.8)',
+    },
+    pf:{
+      nome:'Perfeccionismo',
+      padrao:'Seu sistema acredita que você só pode crescer quando estiver completamente pronta.',
+      percebe:'No seu padrão, esse freio se manifesta como necessidade de aprimorar mais antes de agir — como se o momento certo ainda não tivesse chegado.',
+      percebido:'inadequação',
+      sistema:'No fundo, crescer ativa uma sensação de que você ainda não é suficiente para o próximo nível.',
+      comporta:'procrastinar decisões, se preparar além do necessário, começar sem terminar ou buscar mais cursos antes de vender.',
+      virada:'Seu próximo nível não exige perfeição. Exige que você aja com o que tem agora — e aprenda no movimento.',
+      centro:'Plexo Solar',
+      corCentro:'rgba(201,168,76,0.8)',
+    },
+    vi:{
+      nome:'Vergonha e Inadequação',
+      padrao:'Seu sistema associa crescimento com exposição de uma versão que ainda não se sente suficiente.',
+      percebe:'No seu padrão, esse freio se manifesta como sensação de que os outros não valorizam — ou que você não merece cobrar mais.',
+      percebido:'inadequação',
+      sistema:'No fundo, crescer ativa uma sensação de que você vai ser vista e julgada pelo que cobra.',
+      comporta:'cobrar abaixo do valor, evitar se posicionar com autoridade ou depender da validação do cliente para avançar.',
+      virada:'Seu próximo nível não depende de aprovação. Depende de você ocupar o espaço do seu valor antes de se sentir completamente pronta.',
+      centro:'Cardíaco',
+      corCentro:'rgba(122,158,138,0.8)',
+    },
+    mr:{
+      nome:'Medo de Rejeição',
+      padrao:'Seu sistema associa oferecer com risco de ser rejeitada.',
+      percebe:'No seu padrão, esse freio se manifesta como hesitação na hora de fazer ofertas — como se vender colocasse o relacionamento em risco.',
+      percebido:'rejeição',
+      sistema:'No fundo, crescer ativa uma sensação de que avançar pode custar aprovação ou conexão.',
+      comporta:'evitar fazer propostas, reduzir o valor para não correr risco de ouvir não, ou esperar que o cliente pergunte antes de oferecer.',
+      virada:'Seu próximo nível não depende de todo cliente dizer sim. Depende de você fazer a oferta mesmo com o desconforto do não.',
+      centro:'Cardíaco',
+      corCentro:'rgba(122,158,138,0.8)',
+    },
+    mv:{
+      nome:'Medo de Perder Vínculos',
+      padrao:'Seu sistema associa crescimento com afastamento de quem você ama.',
+      percebe:'No seu padrão, esse freio se manifesta como medo de que se destacar mude suas relações — como se crescer colocasse o pertencimento em risco.',
+      percebido:'separação',
+      sistema:'No fundo, crescer ativa uma sensação de que você vai se distanciar de quem é importante.',
+      comporta:'segurar o ritmo quando começa a se destacar, minimizar conquistas ou evitar crescer além do grupo de referência.',
+      virada:'Seu próximo nível não exige abandonar ninguém. Exige que você cresça sem pedir permissão para isso.',
+      centro:'Raiz',
+      corCentro:'rgba(201,123,110,0.8)',
+    },
+  };
+  const t=freioTextos[rF]||freioTextos.md;
+  const p1=tetoAtual(rN), p2=tetoLabel(rN), p3=tetoMeta(rN);
+  const modoNome={urg:'Urgência',ctrl:'Controle',disp:'Dispersão'};
+  const modo=modoNome[window.rModo||'urg'];
+  const modoDesc={
+    urg:'Você reage ao que surge. Age pela urgência, resolve o que aparece e se move por pressão. O negócio avança mas no ritmo do que ameaça, não do que constrói.',
+    ctrl:'Você centraliza tudo. Nada sai sem passar por você. O negócio existe mas depende da sua presença constante para funcionar.',
+    disp:'Você começa com energia mas muda antes de consolidar. Troca estratégia, recomeça, busca o método certo. O negócio se move mas não acumula.',
+  };
+  const cruzamentoTextos={
+    'Especialista-urg':'Você sabe que tem capacidade mas age pela urgência para provar isso. O resultado aparece mas sempre com desgaste — e quando vem acima do esperado, o sistema recua porque não parece sustentável.',
+    'Especialista-ctrl':'Você centraliza porque não se sente segura delegando a responsabilidade do seu nível. O controle é uma forma de garantir que o resultado não vai expor o que você ainda não se sente autorizada a ser.',
+    'Especialista-disp':'Você muda de estratégia porque no fundo ainda está buscando a que vai provar que você é suficiente. Cada nova tentativa é uma forma de adiar o momento de aparecer de verdade.',
+    'Construtora-urg':'Você age pela urgência porque crescer de forma previsível gera culpa. O movimento constante é uma forma de não acumular demais — e não ter que lidar com o desconforto de receber.',
+    'Construtora-ctrl':'Você centraliza porque soltar gera ansiedade de que as coisas vão desmoronar. O controle é uma forma de manter o nível sem crescer além do que se sente segura para ter.',
+    'Construtora-disp':'Você dispersa porque consolidar significaria ter de verdade. E ter de verdade ativa o registro de que isso pode ser tirado ou cobrado.',
+    'Executora-urg':'Você age pela urgência para não ter que cobrar o valor real. Aceitar qualquer cliente é mais seguro do que se posicionar e ouvir não.',
+    'Executora-ctrl':'Você centraliza porque entregar abaixo do ideal seria expor que cobra menos do que vale. O controle garante a entrega mas também garante que você nunca precise cobrar mais.',
+    'Executora-disp':'Você dispersa para evitar se posicionar de vez. Mudar de estratégia adia o momento de cobrar o valor e enfrentar o julgamento que imagina que vai vir.',
+  };
+  const chave=(window.rIdentidade||'').replace('Identidade da ','')+'-'+(window.rModo||'urg');
+  const cruzTxt=cruzamentoTextos[chave]||'O cruzamento do seu modo de esforço com a sua identidade financeira cria um padrão que se repete toda vez que você se aproxima do teto.';
+
+  const corpo=`
+    ${txt('Agora você tem o quadro completo.')}
+    ${txt('Sua identidade financeira, o registro que ficou e a promessa inconsciente — juntos eles criaram um teto. Não por falta de estratégia. Por falta de segurança interna para sustentar o próximo nível.')}
+
+    <div style="text-align:center;padding:24px 0 20px;margin:20px 0;border:1px solid rgba(212,175,100,0.2);border-radius:14px;background:rgba(212,175,100,0.04)">
+      <div style="font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:8px">Seu teto declarado</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:#D4AF64;line-height:1">${p2}</div>
+      <div style="font-size:12px;color:rgba(245,240,232,0.3);margin-top:6px">o número que você chega mas não sustenta</div>
+    </div>
+
+    ${txt('Esse é o nível que o seu campo reconhece como o limite seguro. Não é coincidência. É o ponto exato onde a identidade e o registro se encontram.')}
+
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-family:'Pinyon Script',cursive;font-size:1.6rem;color:#D4AF64;margin-bottom:10px">Como você opera para chegar lá</div>
+      <div style="font-size:13px;font-weight:600;color:rgba(245,240,232,0.7);margin-bottom:10px">Modo ${modo}</div>
+      ${txt(modoDesc[window.rModo||'urg'])}
+      ${txt('Esse modo não é defeito. É a estratégia que o seu sistema desenvolveu para tentar crescer dentro dos limites da identidade que tem.')}
+    </div>
+
+    <div style="background:rgba(201,123,110,0.06);border:1px solid rgba(201,123,110,0.18);border-radius:14px;padding:20px 22px;margin:20px 0">
+      <div style="font-family:'Pinyon Script',cursive;font-size:1.6rem;color:#D4AF64;margin-bottom:10px">O padrão que se repete</div>
+      ${dest(cruzTxt)}
+      ${txt('É por isso que você chega perto mas não rompe. O campo não está travando por fraqueza. Está operando dentro do que reconhece como seguro.')}
+    </div>
+
+    <div style="background:rgba(212,175,100,0.06);border:1px solid rgba(212,175,100,0.2);border-radius:14px;padding:20px 22px;margin:20px 0;text-align:center">
+      <div style="font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:8px">Sua meta</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#D4AF64;line-height:1;margin-bottom:8px">${p3}</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(245,240,232,0.6);margin:0">Esse nível é completamente possível quando a segurança interna for construída para sustentá-lo.</p>
+    </div>`;
+
+  return card('◈','O Teto','Bloco 3 de 3 · Como isso criou seu teto',corpo,'Ver meu mapa completo →','mostrarAviso()');
+}
+
+function showB4(){
+  document.getElementById('b3Div').style.display='none';
+  const b4=document.getElementById('b4Div');
+  b4.style.display='block';
+  b4.innerHTML=buildB4();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildB4(){
+  const origemTextos={
+    0:'Você foi exposta a um ambiente onde dinheiro era escasso e havia medo constante de que podia faltar. Crescer significava arriscar a única segurança que existia.',
+    1:'Você foi exposta a um ambiente onde quem ganhava muito era criticado ou visto com desconfiança. Prosperar significava ser diferente de quem você amava e ser julgada por isso.',
+    2:'Você foi exposta a um ambiente onde dinheiro só vinha com muito sacrifício e esforço. Receber sem sofrer não parecia legítimo.',
+    3:'Você foi exposta a um ambiente onde havia instabilidade. Às vezes tinha, às vezes faltava. Confiar no crescimento nunca foi seguro.',
+  };
+  const promessaTextos={
+    0:'Se eu crescer demais vou perder tempo com quem mais importa.',
+    1:'Se eu ganhar mais vão depender mais de mim — e não vou dar conta.',
+    2:'Se virar negócio de verdade vou perder o amor pelo que faço.',
+    3:'Se crescer demais vou perder a liberdade que me fez começar.',
+  };
+
+  const p9=ans[8]!==undefined?ans[8]:0;
+  const p10=ans[9]!==undefined?ans[9]:0;
+  const origem=origemTextos[p9];
+  const promessa=promessaTextos[p10];
+
+  const corpo=`
+    ${txt('Até aqui, você já entendeu o seu padrão. Mas existe uma pergunta que precisa ser respondida: '+hw('de onde isso veio?'))}
+    ${txt('Porque esse tipo de bloqueio não começa no negócio. Ele começa '+hl('muito antes.'))}
+    ${txt('No seu caso, existe um registro claro.')}
+    <div style="background:rgba(250,234,177,0.04);border:1px solid rgba(250,234,177,0.18);border-radius:10px;padding:16px 20px;margin:16px 0">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FAEAB1;opacity:0.8;margin-bottom:8px">A origem do registro</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(245,240,232,0.75);line-height:1.7;margin:0">${origem}</p>
+    </div>
+    ${txt('Esse tipo de experiência não parece importante no momento, mas ela cria uma '+hl('crença interna')+' sobre dinheiro, segurança e crescimento. E essa crença vira uma '+hw('verdade silenciosa.')+' Algo que você não percebe conscientemente, mas que começa a influenciar suas decisões.')}
+    ${txt('Com o tempo, para se proteger dessa sensação, você cria uma adaptação. Uma forma de evitar sentir aquilo de novo.')}
+    ${txt('E é aí que nasce a sua '+hw('promessa inconsciente:'))}
+    <div style="background:rgba(212,175,100,0.07);border:1px solid rgba(212,175,100,0.22);border-radius:10px;padding:18px 22px;margin:16px 0;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--gold-l);line-height:1.6;margin:0">"${promessa}"</p>
+    </div>
+    ${txt('Essa promessa não é racional. Ela não aparece como pensamento lógico. '+hw('Ela aparece como comportamento.'))}
+    ${txt('É ela que faz você recuar quando começa a crescer, duvidar quando está avançando, ajustar quando deveria sustentar.')}
+    ${txt('E o mais importante: ela não está te travando por fraqueza. '+hl('Ela está te protegendo de uma experiência antiga.'))}
+    ${dest('O que antes era proteção '+hw('hoje virou limite.'))}
+    ${txt('Porque o seu negócio já mudou. A sua realidade já mudou. '+hw('Mas essa programação ainda está ativa.'))}
+    ${txt('E enquanto essa promessa estiver operando no fundo, sempre que você tentar crescer, uma parte sua vai puxar o freio.')}
+    ${txt('A virada acontece quando você entende isso. Porque agora não é mais sobre força de vontade. É sobre:')}
+    ${ciclo(['reconhecer o padrão','interromper a repetição','construir um novo nível com consciência'])}
+    ${txt('E é exatamente isso que o seu próximo passo vai fazer.')}`;
+
+  return card('🌱','Origem e Promessa','Bloco 4 de 4 · O Registro',corpo,'Ver meu mapa do perfil →','buildRel()');
+}
+
+function getTecnica(){
+  const cn={plexo:'Plexo Solar',cardiaco:'Cardíaco',raiz:'Raiz'};
+  const nm=cn[window.rCentroFinal]||'Plexo Solar';
+  const p='font-family:\'Outfit\',sans-serif;font-size:14px;color:rgba(245,240,232,0.75);line-height:1.85;margin:0';
+  const hdr='<div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FAEAB1;opacity:0.6;margin-bottom:6px">Técnica de Alinhamento</div>'
+    +'<div style="font-size:11px;font-weight:600;letter-spacing:1px;color:#FAEAB1;margin-bottom:12px">Centro '+nm+'</div>';
+  const txts={
+    plexo:'<p style="'+p+';margin-bottom:10px">Antes de cada decisão importante, coloque a mão no abdômen e pergunte: <em style="color:#FAEAB1">"Estou agindo por escolha ou por medo?"</em></p><p style="'+p+'">Respire fundo 3 vezes antes de agir. Esse gesto ativa o centro do poder pessoal e interrompe o padrão reativo.</p>',
+    cardiaco:'<p style="'+p+';margin-bottom:10px">Toda vez que sentir o impulso de recuar, coloque a mão no peito e diga em voz baixa: <em style="color:#FAEAB1">"Eu mereço ocupar esse espaço."</em></p><p style="'+p+'">Faça isso por 5 dias seguidos ao acordar. O centro cardíaco regula merecimento e visibilidade.</p>',
+    raiz:'<p style="'+p+';margin-bottom:10px">Toda vez que sentir que crescer vai custar algo importante, escreva: <em style="color:#FAEAB1">"Eu posso crescer e continuar pertencendo."</em></p><p style="'+p+'">Repita por 7 dias ao deitar. O centro raiz precisa de repetição para criar nova segurança.</p>',
+  };
+  return hdr+(txts[window.rCentroFinal]||txts.plexo);
+}
+
+function buildRota(){
+  window.rCentroFinal=window.rCentro||'plexo';
+  go('sRota');
+
+  // Nome da rota baseado no perfil
+  const modoLabel={urg:'Urgência',ctrl:'Controle',disp:'Dispersão'}[window.rModo||'urg'];
+  const rotaNome=(window.rIdentidade||'Identidade da Especialista')+' \u00b7 '+(fN[rF]||'')+' \u00b7 '+modoLabel;
+
+  const freqMap={plexo:'528 Hz · Centro de Poder · Plexo Solar',cardiaco:'639 Hz · Centro de Valor · Cardíaco',raiz:'396 Hz · Centro de Segurança · Raiz'};
+  const mantraMap={
+    plexo:'Eu ocupo o espaço que é meu. Minha capacidade é real e minha presença tem valor.',
+    cardiaco:'Meu valor não depende de aprovação. Eu cobro o que entrego com confiança.',
+    raiz:'Eu mereço receber e sustentar. Crescer é seguro para mim.',
+  };
+
+  document.getElementById('rotaW').innerHTML=`
+    <div style="background:#0E0B0A;min-height:100vh;padding:48px 24px;box-sizing:border-box;width:100%">
+    <div style="max-width:520px;margin:0 auto">
+
+      <!-- Header -->
+      <div style="text-align:center;margin-bottom:32px">
+        <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(250,234,177,0.45);border:1px solid rgba(250,234,177,0.15);border-radius:30px;padding:5px 16px;display:inline-block;margin-bottom:16px">✦ Seu Protocolo Raiz</div>
+        <div style="font-family:'Pinyon Script',cursive;font-size:clamp(2rem,7vw,2.8rem);color:#FAEAB1;line-height:1.1;margin-bottom:8px">Protocolo Raiz</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:11px;color:rgba(245,240,232,0.3);letter-spacing:1px">21 dias · personalizado para o seu perfil</div>
+      </div>
+
+      <!-- Rota -->
+      <div style="background:#1C1714;border:1px solid rgba(212,175,100,0.2);border-radius:16px;padding:22px 20px;margin-bottom:14px">
+        <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:10px">Sua rota</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:14px;color:#FAEAB1;line-height:1.7">${rotaNome}</div>
+      </div>
+
+
+
+      <!-- 3 Fases -->
+      <div style="background:#1C1714;border-radius:16px;padding:22px 20px;margin-bottom:14px">
+        <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:16px">O que você vai trabalhar</div>
+
+        <!-- Fase 1 -->
+        <div style="border-left:2px solid rgba(212,175,100,0.4);padding-left:16px;margin-bottom:18px">
+          <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,100,0.6);margin-bottom:4px">Fase 1 · Dias 1–7</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:17px;color:#FAEAB1;margin-bottom:4px">Raiz · Organizar e Ativar</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:13px;color:rgba(245,240,232,0.55);line-height:1.6">Sair do caos e criar uma base de escolha — organização, ativação de contatos e posicionamento de preço.</div>
+        </div>
+
+        <!-- Fase 2 -->
+        <div style="border-left:2px solid rgba(201,123,110,0.4);padding-left:16px;margin-bottom:18px">
+          <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(201,123,110,0.6);margin-bottom:4px">Fase 2 · Dias 8–14</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:17px;color:#FAEAB1;margin-bottom:4px">Repetir e Sustentar</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:13px;color:rgba(245,240,232,0.55);line-height:1.6">Parar de oscilar e criar consistência — repetição do que funciona, ajuste do que trava e sustentação do preço.</div>
+        </div>
+
+        <!-- Fase 3 -->
+        <div style="border-left:2px solid rgba(122,158,138,0.4);padding-left:16px">
+          <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(122,158,138,0.6);margin-bottom:4px">Fase 3 · Dias 15–21</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:17px;color:#FAEAB1;margin-bottom:4px">Expandir e Consolidar</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:13px;color:rgba(245,240,232,0.55);line-height:1.6">Dar o primeiro passo no próximo nível — visibilidade, oferta no novo valor e sustentação das decisões.</div>
+        </div>
+      </div>
+
+      <!-- O que ela recebe -->
+      <div style="background:#1C1714;border-radius:16px;padding:22px 20px;margin-bottom:14px">
+        <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:14px">O que você recebe</div>
+        ${[
+          'Protocolo dia a dia \u2014 21 dias estruturados para o seu perfil',
+          'Tracker de progresso \u2014 marque cada dia conclu\u00eddo',
+          'Di\u00e1rio de conquistas \u2014 registre o que mudou',
+          'Planilha de vendas \u2014 organize e acompanhe seus indicadores',
+          'Acesso liberado por semana \u2014 no seu ritmo',
+        ].map(function(i){return '<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:8px"><div style="width:5px;height:5px;border-radius:50%;background:#D4AF64;flex-shrink:0;margin-top:6px"></div><div style="font-family:\'Outfit\',sans-serif;font-size:13px;color:rgba(245,240,232,0.65);line-height:1.6">'+i+'</div></div>';}).join('')}
+      </div>
+
+      <!-- Mensagem Notion -->
+      <div style="background:linear-gradient(135deg,rgba(212,175,100,0.08),rgba(201,123,110,0.06));border:1px solid rgba(212,175,100,0.3);border-radius:16px;padding:24px 20px;margin-bottom:20px;text-align:center">
+        <div style="font-family:'Pinyon Script',cursive;font-size:1.8rem;color:#D4AF64;margin-bottom:12px">Seu acesso</div>
+        <p style="font-family:'Outfit',sans-serif;font-size:14px;color:rgba(245,240,232,0.75);line-height:1.8;margin:0 0 10px">Seu Protocolo Raiz será liberado em módulos semanais na plataforma — começando pela Fase 1 em até 24h.</p>
+        <p style="font-family:'Outfit',sans-serif;font-size:14px;color:rgba(245,240,232,0.75);line-height:1.8;margin:0">Seu Notion personalizado para acompanhar os 21 dias será enviado no WhatsApp cadastrado.</p>
+      </div>
+
+      <!-- CTA Análise Energética -->
+      <div style="background:#1C1714;border-radius:16px;padding:24px 20px;margin-bottom:20px;text-align:center">
+        <div style="font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,100,0.45);margin-bottom:12px">Próximo nível</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(245,240,232,0.8);line-height:1.7;margin:0 0 16px">Quando você completar os 21 dias um novo padrão vai se ativar.<br>A Aurora foi criada para isso.</p>
+        <p style="font-family:'Outfit',sans-serif;font-size:13px;color:rgba(245,240,232,0.45);line-height:1.7;margin:0">Volte quando estiver pronta para o próximo diagnóstico.</p>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+        <button class="btn-back" onclick="buildRel()">← Ver meu mapa</button>
+        <button class="btn-back" onclick="go('sRes');showB1()">← Voltar para minha análise</button>
+      </div>
+      <div class="rodape"><div class="rod-b">Aurora</div><div class="rod-s">Trilha da Nova Era da Empresária</div></div>
+
+    </div></div>`;
+}
+
+function buildRel(){
+  const hoje=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  go('sRel');
+
+  const modoLabel={urg:'Urgência',ctrl:'Controle',disp:'Dispersão'}[window.rModo||'urg'];
+  const centroNome={plexo:'Plexo Solar',cardiaco:'Cardíaco',raiz:'Raiz'}[window.rCentro||'plexo'];
+  const p2=tetoLabel(rN);
+  const p3=tetoMeta(rN);
+
+  const registroTextos={
+    0:'Ambiente de escassez — falta era o estado natural.',
+    1:'Culpa de ser a primeira a prosperar.',
+    2:'Relacionamento onde crescer teve custo emocional alto.',
+    3:'Perda — já teve e perdeu, o campo aprendeu a se proteger.',
+    4:'Frustração acumulada — anos tentando sem sair do lugar.',
+  };
+  const emocaoTextos={
+    0:'Uma voz interna que avisa que não vai durar.',
+    1:'Uma cobrança — como se precisasse merecer antes de receber.',
+    2:'Um estranhamento — parece grande demais, fora do lugar.',
+    3:'Uma inquietação — ansiedade sem explicação.',
+    4:'Uma paralisia — reduz o ritmo sem entender por quê.',
+  };
+  const promessaTextos={
+    0:'Se eu crescer, vou ter mais responsabilidade comigo e com as pessoas próximas.',
+    1:'Se eu crescer, vou perder qualidade de vida, meus relacionamentos ou quem sou hoje.',
+    2:'Se eu crescer, já estive perto antes e voltei. Por que seria diferente agora?',
+    3:'Se eu crescer, não consigo me ver lá. Parece distante demais.',
+    4:'Se eu crescer, vou deixar alguém para trás.',
+    5:'Se eu crescer, não vou conseguir sustentar o preço ou a entrega nesse nível.',
+    6:'Se eu crescer de verdade, algo perigoso pode acontecer.',
+  };
+
+  const rOrigIdx=ans&&ans[8]!==undefined?ans[8]:0;
+  const rEmocIdx=ans&&ans[9]!==undefined?ans[9]:0;
+  const rPromIdx=ans&&ans[10]!==undefined?ans[10]:0;
+
+  const fs='font-family:\'Outfit\',sans-serif;';
+  const fc='font-family:\'Cormorant Garamond\',serif;';
+  const label=fs+'font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#8B7355;margin-bottom:12px;display:block;padding-bottom:8px;border-bottom:1px solid #E8E0D0;';
+  const sec='background:#FFFFFF;border:1px solid #E8E0D0;border-radius:12px;padding:22px 24px;margin-bottom:14px;page-break-inside:avoid;break-inside:avoid;';
+  const val=fs+'font-size:14px;color:#1C1714;font-weight:600;';
+  const sub=fs+'font-size:12px;color:#8B7355;margin-bottom:3px;';
+  const mini='background:#F8F5F0;border-radius:8px;padding:10px 14px;border:1px solid #E8E0D0;';
+  const chip_r=fs+'font-size:12px;color:#8B3A2E;padding:6px 12px;background:#FDF0EE;border-radius:6px;border:1px solid #F0C8C0;margin-bottom:5px;display:block;';
+  const chip_g=fs+'font-size:12px;color:#2E6B4F;padding:6px 12px;background:#EEF6F1;border-radius:6px;border:1px solid #C0E0CE;margin-bottom:5px;display:block;';
+
+  document.getElementById('relW').innerHTML=`
+  <div style="background:#F4F0E8;min-height:100vh;padding:40px 24px;box-sizing:border-box;width:100%">
+  <div style="max-width:560px;margin:0 auto">
+
+    <!-- CAPA -->
+    <div style="text-align:center;padding:36px 24px;margin-bottom:20px;background:#1C1714;border-radius:16px">
+      <div style="${fs}font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,100,0.5);margin-bottom:12px">✦ Análise Inteligente de Campo</div>
+      <div style="font-family:'Pinyon Script',cursive;font-size:3rem;color:#D4AF64;line-height:1.1;margin-bottom:8px">${uName}</div>
+      <div style="${fs}font-size:11px;color:rgba(245,240,232,0.3);letter-spacing:1px;margin-bottom:4px">Aurora · Trilha da Nova Era da Empresária</div>
+      <div style="${fs}font-size:10px;color:rgba(245,240,232,0.2)">${hoje}</div>
+    </div>
+
+    <!-- BLOCO 1 · IDENTIDADE FINANCEIRA -->
+    <div style="${sec}">
+      <span style="${label}">Bloco 1 · Identidade Financeira Ativa</span>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <div style="${mini}">
+          <div style="${sub}">Identidade ativa</div>
+          <div style="${val}">${window.rIdentidade||'Identidade da Especialista'}</div>
+        </div>
+        <div style="${mini}">
+          <div style="${sub}">Pilar desalinhado</div>
+          <div style="${val}">${window.rPilar||'Autoridade'}</div>
+        </div>
+        <div style="${mini}">
+          <div style="${sub}">Centro energético</div>
+          <div style="${val}">${centroNome}</div>
+        </div>
+        <div style="${mini}">
+          <div style="${sub}">Freio dominante</div>
+          <div style="${val}">${fN[rF]||''}${window.rF2?' + '+fN[window.rF2]:''}</div>
+        </div>
+      </div>
+
+      <div style="background:#FDF8F0;border-left:3px solid #C9A84C;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:14px">
+        <p style="${fs}font-size:13px;color:#5C4A2A;line-height:1.7;margin:0;font-style:italic">${window.rPilarDesc||''}</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <div style="${fs}font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B3A2E;margin-bottom:8px">O que faz sem perceber</div>
+          ${(window.rComport||[]).map(c=>`<div style="${chip_r}">· ${c}</div>`).join('')}
+        </div>
+        <div>
+          <div style="${fs}font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2E6B4F;margin-bottom:8px">Impacto no negócio</div>
+          ${(window.rImpact||[]).map(i=>`<div style="${chip_g}">· ${i}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 2 · A ORIGEM -->
+    <div style="${sec}">
+      <span style="${label}">Bloco 2 · A Origem do Padrão</span>
+
+      <div style="${mini};margin-bottom:12px">
+        <div style="${sub}">O registro que ficou</div>
+        <div style="${val}">${registroTextos[rOrigIdx]||registroTextos[0]}</div>
+      </div>
+
+      <div style="${mini};margin-bottom:12px">
+        <div style="${sub}">A emoção que ficou no campo</div>
+        <div style="${val}">${emocaoTextos[rEmocIdx]||emocaoTextos[0]}</div>
+      </div>
+
+      <div style="background:#FDF8F0;border-left:3px solid #C9A84C;border-radius:0 8px 8px 0;padding:12px 16px">
+        <div style="${fs}font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B7355;margin-bottom:6px">A promessa inconsciente</div>
+        <p style="${fc}font-size:16px;font-style:italic;color:#3D2E1A;line-height:1.6;margin:0">${promessaTextos[rPromIdx]||promessaTextos[0]}</p>
+      </div>
+    </div>
+
+    <!-- BLOCO 3 · O TETO -->
+    <div style="${sec}">
+      <span style="${label}">Bloco 3 · Seu Teto Financeiro</span>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+        <div style="${mini}">
+          <div style="${sub}">Teto declarado</div>
+          <div style="${fs}font-size:18px;font-weight:700;color:#C9A84C;">${p2}</div>
+        </div>
+        <div style="${mini}">
+          <div style="${sub}">Modo de esforço</div>
+          <div style="${val}">${modoLabel}</div>
+        </div>
+        <div style="${mini}">
+          <div style="${sub}">Meta</div>
+          <div style="${fs}font-size:16px;font-weight:700;color:#2E6B4F;">${p3}</div>
+        </div>
+      </div>
+
+      <div style="background:#FDF8F0;border-left:3px solid #C9A84C;border-radius:0 8px 8px 0;padding:12px 16px">
+        <div style="${fs}font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B7355;margin-bottom:6px">O padrão que se repete</div>
+        <p style="${fs}font-size:13px;color:#5C4A2A;line-height:1.7;margin:0">${window.rOrigem||''}</p>
+      </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <div style="text-align:center;padding:20px 0;border-top:1px solid #E8E0D0;margin-top:8px">
+      <div style="${fs}font-size:11px;font-style:italic;letter-spacing:3px;color:#8B7355;text-transform:uppercase;margin-bottom:4px">Aurora</div>
+      <div style="${fs}font-size:10px;color:#B0A090;">Trilha da Nova Era da Empresária</div>
+    </div>
+
+    <!-- BOTÕES -->
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="btn-p" onclick="buildRota()" style="width:100%;margin-bottom:8px">Ver meu Protocolo Raiz →</button>
+      <button class="btn-print" onclick="window.print()">↓ Imprimir PDF</button>
+      <button class="btn-back" onclick="restart()">↺ Refazer</button>
+    </div>
+
+  </div></div>`;
+}
+
+function mostrarAviso(){
+  go('sAviso');
+  const modoLabel={urg:'Urgência',ctrl:'Controle',disp:'Dispersão'}[window.rModo||'urg'];
+  const perfil=(window.rIdentidade||'')+'  ·  '+(fN[rF]||'')+'  ·  '+modoLabel;
+  const el=document.getElementById('perfilTexto');
+  if(el)el.textContent=perfil;
+}
+
+function acessarMapa(){
+  localStorage.setItem('aurora_concluido','1');
+  // Enviar perfil por email via EmailJS
+  const modoLabel={urg:'Urgência',ctrl:'Controle',disp:'Dispersão'}[window.rModo||'urg'];
+  const perfil=(window.rIdentidade||'')+'  ·  '+(fN[rF]||'')+'  ·  '+modoLabel;
+  const hoje=new Date().toLocaleDateString('pt-BR');
+  if(typeof emailjs!=='undefined'){
+    emailjs.send('SEU_SERVICE_ID','SEU_TEMPLATE_ID',{
+      nome: uName,
+      whatsapp: uWpp,
+      perfil: perfil,
+      identidade: window.rIdentidade||'',
+      freio: fN[rF]||'',
+      modo: modoLabel,
+      data: hoje,
+    }).catch(function(){});
+  }
+  go('sRel');
+  buildRel();
+}
+
+function restart(){
+  ans=[];curQ=0;rN=1;rF='md';rP=0;
+  document.getElementById('nameIn').value='';
+  document.getElementById('btnN').style.opacity='0.35';
+  document.getElementById('btnN').style.pointerEvents='none';
+  document.getElementById('prog').classList.remove('on');
+  document.getElementById('pf').style.width='0%';
+  go('sCapa');
+}
+</script>
+
+<script>
+(function(){
+  const canvas=document.getElementById('capaGrid');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  function draw(){
+    const p=canvas.parentElement;
+    canvas.width=p.offsetWidth;canvas.height=p.offsetHeight;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle='rgba(212,175,100,0.1)';ctx.lineWidth=0.5;
+    const g=60;
+    for(let x=0;x<=canvas.width;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();}
+    for(let y=0;y<=canvas.height;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();}
+    const pts=[];
+    for(let x=0;x<=canvas.width;x+=g)for(let y=0;y<=canvas.height;y+=g)pts.push({x,y});
+    ctx.fillStyle='rgba(212,175,100,0.28)';
+    pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,1,0,Math.PI*2);ctx.fill();});
+    const ch=pts.filter(()=>Math.random()<0.04);
+    ctx.strokeStyle='rgba(212,175,100,0.14)';
+    for(let i=0;i<ch.length-1;i++){
+      const a=ch[i],b=ch[i+1];
+      if(Math.hypot(b.x-a.x,b.y-a.y)<180){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    }
+  }
+  draw();
+  window.addEventListener('resize',draw);
+  // Verificar se já concluiu
+  if(localStorage.getItem('aurora_concluido')==='1'){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+    document.getElementById('sBloqueio').classList.add('on');
+  }
+})();
+</script>
+</body>
+</html>
